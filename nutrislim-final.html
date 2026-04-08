@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriSlim Pro — Recetas para Bajar de Peso</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #2d6a4f;
+  --verde2: #1b4332;
+  --verde-c: #52b788;
+  --verde-p: #d8f3dc;
+  --verde-pp: #f0faf2;
+  --naranja: #e76f51;
+  --amarillo: #f4a261;
+  --morado: #7b5ea7;
+  --azul: #457b9d;
+  --rojo: #e63946;
+  --crema: #fefae0;
+  --gris: #6c757d;
+  --gris2: #adb5bd;
+  --gris-c: #f8f9fa;
+  --gris-cc: #e9ecef;
+  --texto: #212529;
+  --borde: #dee2e6;
+  --sombra: 0 2px 14px rgba(0,0,0,0.08);
+  --sombra2: 0 6px 28px rgba(0,0,0,0.14);
+  --radio: 14px;
+  --radio-sm: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#eef4ee;color:var(--texto);min-height:100vh}
+
+/* NAV */
+nav{background:var(--verde2);color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,0.2)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:40px;height:40px;background:var(--verde-c);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1}
+.logo span{font-size:10px;opacity:.65;display:block;margin-top:2px;letter-spacing:.5px}
+.nav-tabs{display:flex;gap:2px;background:rgba(255,255,255,.1);border-radius:10px;padding:4px}
+.nav-tab{padding:7px 16px;border-radius:8px;border:none;background:transparent;color:rgba(255,255,255,.7);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-tab.active{background:#fff;color:var(--verde2)}
+.nav-actions{display:flex;gap:8px}
+.btn{padding:8px 16px;border-radius:var(--radio-sm);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-accent{background:var(--naranja);color:#fff}
+.btn-accent:hover{background:#d4614a}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-verde:hover{background:var(--verde2)}
+
+/* PAGES */
+.page{display:none;max-width:1400px;margin:0 auto;padding:28px 24px}
+.page.active{display:block}
+
+/* FILTER BAR */
+.filter-bar{background:#fff;border-radius:var(--radio);padding:16px 20px;margin-bottom:24px;box-shadow:var(--sombra);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-wrap{display:flex;align-items:center;gap:8px;background:var(--gris-c);border:1px solid var(--borde);border-radius:var(--radio-sm);padding:9px 14px;flex:1;min-width:180px}
+.search-wrap input{border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;width:100%}
+.pill{padding:7px 15px;border-radius:20px;border:1.5px solid var(--borde);background:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--gris);white-space:nowrap}
+.pill:hover{border-color:var(--verde);color:var(--verde)}
+.pill.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.sort-sel{padding:8px 12px;border-radius:var(--radio-sm);border:1px solid var(--borde);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--texto);background:#fff;cursor:pointer;outline:none}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{background:#fff;border-radius:var(--radio);padding:16px 14px;text-align:center;box-shadow:var(--sombra)}
+.stat-val{font-family:'Playfair Display',serif;font-size:26px;color:var(--verde);font-weight:700;display:block}
+.stat-lbl{font-size:11px;color:var(--gris);margin-top:2px}
+
+/* SECTION TITLE */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.sec-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--verde);display:flex;align-items:center;gap:10px}
+.badge{background:var(--verde-p);color:var(--verde);font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px;font-family:'DM Sans',sans-serif}
+.divider{display:flex;align-items:center;gap:14px;margin:8px 0 28px}
+.div-line{flex:1;height:1px;background:var(--borde)}
+
+/* RECIPE GRID */
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-bottom:36px}
+.rcard{background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);transition:transform .2s,box-shadow .2s;border:2px solid transparent;cursor:pointer;position:relative}
+.rcard:hover{transform:translateY(-4px);box-shadow:var(--sombra2);border-color:var(--verde-c)}
+.rcard.fav-card{border-color:gold}
+.rcard-top{height:110px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative}
+.rcard-top.plato-bg{background:linear-gradient(135deg,#d8f3dc,#b7e4c7)}
+.rcard-top.postre-bg{background:linear-gradient(135deg,#fde8d0,#ffc8a0)}
+.rcard-top.desayuno-bg{background:linear-gradient(135deg,#fff9db,#ffe066)}
+.rcard-top.snack-bg{background:linear-gradient(135deg,#e0f0ff,#a8d8f8)}
+.rcard-top.bebida-bg{background:linear-gradient(135deg,#f3e8ff,#d4b3f5)}
+.type-tag{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;font-family:'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.tag-plato{background:var(--verde);color:#fff}
+.tag-postre{background:var(--naranja);color:#fff}
+.tag-desayuno{background:#e9c46a;color:#7d5a00}
+.tag-snack{background:var(--azul);color:#fff}
+.tag-bebida{background:var(--morado);color:#fff}
+.fav-btn{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85);border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.fav-btn:hover{transform:scale(1.2)}
+.rcard-body{padding:14px}
+.rcard-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--texto);margin-bottom:5px;line-height:1.3}
+.rcard-desc{font-size:12px;color:var(--gris);line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.macros-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px}
+.mc{background:var(--gris-c);border-radius:7px;padding:6px 3px;text-align:center}
+.mc-v{font-size:13px;font-weight:500;color:var(--texto);display:block}
+.mc-l{font-size:9px;color:var(--gris);display:block;margin-top:1px}
+.mc.cal .mc-v{color:var(--naranja)}
+.mc.prot .mc-v{color:var(--verde)}
+.mc.fibra .mc-v{color:var(--morado)}
+.mc.grasa .mc-v{color:var(--amarillo)}
+.rcard-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--borde);padding-top:10px}
+.rcard-time{font-size:12px;color:var(--gris)}
+.diff-f{background:#d8f3dc;color:var(--verde);font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px}
+.diff-m{background:#fff3cd;color:#856404;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px}
+.btn-sm{padding:6px 12px;border-radius:7px;background:var(--verde);color:#fff;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.btn-sm:hover{background:var(--verde2)}
+.empty-msg{text-align:center;padding:60px 20px;color:var(--gris)}
+.empty-msg p{margin-top:10px;font-size:15px}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.modal-hdr{padding:22px 26px 18px;border-bottom:1px solid var(--borde);position:sticky;top:0;background:#fff;border-radius:20px 20px 0 0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.modal-ttl{font-family:'Playfair Display',serif;font-size:21px;color:var(--verde);font-weight:700;line-height:1.3}
+.modal-sub{font-size:13px;color:var(--gris);margin-top:3px}
+.close-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--gris-c);font-size:16px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--gris)}
+.close-btn:hover{background:var(--gris-cc)}
+.modal-body{padding:22px 26px;flex:1}
+.modal-emoji{font-size:54px;text-align:center;margin-bottom:18px}
+.modal-macros{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.mm{background:var(--gris-c);border-radius:11px;padding:12px 8px;text-align:center;border:1px solid var(--borde)}
+.mm .val{font-size:19px;font-weight:600;display:block}
+.mm .lbl{font-size:11px;color:var(--gris);margin-top:2px}
+.mm.cal .val{color:var(--naranja)}.mm.prot .val{color:var(--verde)}.mm.fibra .val{color:var(--morado)}.mm.grasa .val{color:var(--amarillo)}
+.msec{margin-bottom:20px}
+.msec h3{font-family:'Playfair Display',serif;font-size:15px;color:var(--verde);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--verde-p)}
+.ing-2col{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ing-i{display:flex;align-items:flex-start;gap:7px;font-size:13px;padding:6px 9px;background:var(--gris-c);border-radius:7px;line-height:1.35}
+.ing-dot{width:6px;height:6px;background:var(--verde-c);border-radius:50%;flex-shrink:0;margin-top:5px}
+.step-i{display:flex;gap:11px;margin-bottom:11px;align-items:flex-start}
+.step-n{width:26px;height:26px;background:var(--verde);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.step-t{font-size:13px;color:var(--texto);line-height:1.6;padding-top:3px}
+.portion-bar{display:flex;align-items:center;gap:14px;background:var(--verde-pp);border-radius:10px;padding:12px 16px;margin-bottom:20px}
+.portion-bar label{font-size:13px;font-weight:500;color:var(--verde2);white-space:nowrap}
+.portion-ctrl{display:flex;align-items:center;gap:8px}
+.pc-btn{width:30px;height:30px;border-radius:50%;border:2px solid var(--verde);background:#fff;color:var(--verde);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;transition:all .2s}
+.pc-btn:hover{background:var(--verde);color:#fff}
+.pc-num{font-size:18px;font-weight:600;color:var(--verde2);min-width:24px;text-align:center}
+.modal-ftr{padding:14px 26px;border-top:1px solid var(--borde);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;border-radius:0 0 20px 20px}
+.btn-print{background:var(--verde);color:#fff}
+.btn-print:hover{background:var(--verde2)}
+.btn-pdf{background:var(--naranja);color:#fff}
+.btn-pdf:hover{background:#d4614a}
+.btn-fav2{background:var(--gris-c);color:var(--texto);border:1px solid var(--borde)}
+.btn-fav2:hover{background:var(--gris-cc)}
+.btn-plan{background:var(--azul);color:#fff}
+.btn-plan:hover{background:#2d6a8f}
+
+/* PLAN SEMANAL */
+.plan-container{background:#fff;border-radius:var(--radio);padding:24px;box-shadow:var(--sombra)}
+.plan-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.plan-top h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--verde)}
+.plan-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.plan-day{background:var(--verde-pp);border-radius:12px;padding:12px 10px;border:2px solid var(--verde-p);min-height:320px}
+.plan-day-name{font-size:12px;font-weight:600;color:var(--verde2);text-align:center;padding-bottom:8px;border-bottom:1px solid var(--verde-p);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.plan-meal{background:#fff;border-radius:8px;padding:8px;margin-bottom:8px;border:1px solid var(--verde-p);cursor:pointer;transition:box-shadow .2s}
+.plan-meal:hover{box-shadow:0 2px 10px rgba(45,106,79,.15)}
+.plan-meal-type{font-size:9px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.plan-meal-name{font-size:11px;font-weight:500;color:var(--texto);line-height:1.4}
+.plan-meal-cal{font-size:10px;color:var(--naranja);font-weight:500;margin-top:2px}
+.plan-day-total{background:var(--verde-p);border-radius:8px;padding:6px 8px;text-align:center;margin-top:auto}
+.plan-day-total span{font-size:12px;font-weight:600;color:var(--verde2)}
+.plan-day-total small{font-size:10px;color:var(--gris);display:block}
+.plan-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* LISTA DE COMPRAS */
+.shop-container{background:#fff;border-radius:var(--radio);padding:24px;box-shadow:var(--sombra)}
+.shop-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.shop-top h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--verde)}
+.shop-info{background:var(--verde-pp);border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--verde2)}
+.shop-category{margin-bottom:20px}
+.shop-cat-title{font-size:13px;font-weight:600;color:var(--verde2);text-transform:uppercase;letter-spacing:.5px;padding:8px 0;border-bottom:2px solid var(--verde-p);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.shop-item{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;margin-bottom:6px;transition:background .15s;cursor:pointer}
+.shop-item:hover{background:var(--gris-c)}
+.shop-item.checked{opacity:.5;text-decoration:line-through}
+.shop-cb{width:18px;height:18px;border:2px solid var(--verde);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;background:#fff}
+.shop-item.checked .shop-cb{background:var(--verde);border-color:var(--verde)}
+.shop-item-name{font-size:14px;flex:1}
+.shop-item-qty{font-size:12px;color:var(--gris);font-weight:500}
+.shop-progress{background:var(--verde-pp);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.prog-bar-wrap{flex:1;background:var(--verde-p);border-radius:20px;height:8px;overflow:hidden}
+.prog-bar{height:100%;background:var(--verde-c);border-radius:20px;transition:width .3s}
+.prog-text{font-size:13px;font-weight:500;color:var(--verde2);white-space:nowrap}
+
+/* FAVORITOS */
+.favs-empty{text-align:center;padding:60px 20px;color:var(--gris)}
+.favs-empty .big{font-size:56px}
+.favs-empty p{margin-top:12px;font-size:15px}
+
+/* PLAN WEEK SELECTOR */
+.plan-select-modal{max-width:500px}
+.day-slot{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:10px;background:var(--gris-c);border-radius:8px}
+.day-slot label{font-size:13px;font-weight:500;flex:1}
+.day-slot select{font-family:'DM Sans',sans-serif;font-size:13px;padding:6px 8px;border-radius:6px;border:1px solid var(--borde);flex:2}
+
+/* SCROLL TOP */
+.to-top{position:fixed;bottom:24px;right:24px;width:42px;height:42px;background:var(--verde);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;z-index:300;opacity:0;transition:opacity .2s;pointer-events:none}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* NOTIF */
+.notif{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--verde2);color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:500;z-index:600;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.notif.show{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .plan-grid{grid-template-columns:repeat(4,1fr)}
+  .nav-tabs{display:none}
+  .mobile-tabs{display:flex!important}
+}
+@media(max-width:600px){
+  .plan-grid{grid-template-columns:repeat(2,1fr)}
+  .modal-macros{grid-template-columns:repeat(2,1fr)}
+  .ing-2col{grid-template-columns:1fr}
+  .nav-inner{padding:0 14px}
+  .page{padding:16px 14px}
+}
+.mobile-tabs{display:none;background:var(--verde2);padding:8px 14px;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mobile-tabs::-webkit-scrollbar{display:none}
+.mobile-tab{padding:7px 14px;border-radius:20px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.75);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.mobile-tab.active{background:#fff;color:var(--verde2);border-color:#fff}
+
+/* ===== CALISTENIA ===== */
+.ej-hero{background:linear-gradient(135deg,var(--verde2),var(--verde));border-radius:var(--radio);padding:28px 28px 24px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.ej-hero::after{content:'💪';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.15}
+.ej-hero h2{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:6px}
+.ej-hero p{font-size:14px;opacity:.85;max-width:600px;line-height:1.6}
+.ej-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.ej-pill{padding:8px 16px;border-radius:20px;border:1.5px solid var(--borde);background:#fff;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--gris);font-family:'DM Sans',sans-serif}
+.ej-pill:hover{border-color:var(--verde);color:var(--verde)}
+.ej-pill.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.ej-pill.naranja.on{background:var(--naranja);border-color:var(--naranja)}
+.ej-pill.azul.on{background:var(--azul);border-color:var(--azul)}
+.ej-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-bottom:36px}
+.ej-card{background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);border:2px solid transparent;transition:all .2s;cursor:pointer}
+.ej-card:hover{transform:translateY(-3px);box-shadow:var(--sombra2);border-color:var(--verde-c)}
+.ej-card-top{padding:18px 20px 14px;border-bottom:1px solid var(--borde)}
+.ej-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ej-emoji{font-size:36px;line-height:1}
+.ej-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.lvl-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;font-family:'DM Sans',sans-serif}
+.lvl-p{background:#d8f3dc;color:var(--verde)}
+.lvl-i{background:#fff3cd;color:#856404}
+.lvl-a{background:#f8d7da;color:#842029}
+.obj-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;font-family:'DM Sans',sans-serif;background:var(--gris-c);color:var(--gris)}
+.ej-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--texto);margin-bottom:4px;line-height:1.3}
+.ej-desc{font-size:12px;color:var(--gris);line-height:1.5}
+.ej-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px 20px}
+.es{text-align:center;background:var(--gris-c);border-radius:8px;padding:8px 4px}
+.es-v{font-size:14px;font-weight:600;color:var(--texto);display:block}
+.es-l{font-size:9px;color:var(--gris);display:block;margin-top:1px}
+.es.calorias .es-v{color:var(--naranja)}
+.es.duracion .es-v{color:var(--azul)}
+.es.series .es-v{color:var(--verde)}
+.es.musculo .es-v{color:var(--morado);font-size:11px}
+.ej-footer{padding:10px 20px 16px;display:flex;align-items:center;justify-content:space-between}
+.ej-equipo{font-size:12px;color:var(--gris);display:flex;align-items:center;gap:4px}
+
+/* MODAL EJERCICIO */
+.ej-modal-hero{background:linear-gradient(135deg,var(--verde2),var(--verde));padding:20px 26px;color:#fff;border-radius:12px;margin-bottom:20px;display:flex;gap:16px;align-items:center}
+.ej-modal-emoji{font-size:52px}
+.ej-modal-info h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:6px}
+.ej-modal-info p{font-size:13px;opacity:.85;line-height:1.5}
+.ej-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.ej-stat-box{background:var(--gris-c);border-radius:11px;padding:12px 8px;text-align:center;border:1px solid var(--borde)}
+.ej-stat-box .v{font-size:18px;font-weight:600;display:block;color:var(--verde)}
+.ej-stat-box .l{font-size:11px;color:var(--gris)}
+.ejercicio-list{display:flex;flex-direction:column;gap:12px}
+.ejercicio-item{background:var(--verde-pp);border-radius:12px;padding:14px 16px;border-left:4px solid var(--verde-c)}
+.ejercicio-item-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ejercicio-item-name{font-size:14px;font-weight:600;color:var(--verde2);display:flex;align-items:center;gap:8px}
+.ejercicio-item-series{font-size:12px;font-weight:500;color:var(--naranja);background:#fff;padding:3px 10px;border-radius:20px}
+.ejercicio-item-desc{font-size:12px;color:var(--gris);line-height:1.5}
+.ejercicio-item-tip{font-size:11px;color:var(--verde);margin-top:5px;font-style:italic}
+.calentamiento-block{background:#fff3cd;border-radius:10px;padding:14px 16px;margin-bottom:14px;border-left:4px solid var(--amarillo)}
+.calentamiento-block h4{font-size:13px;font-weight:600;color:#856404;margin-bottom:8px}
+.calentamiento-block ul{font-size:12px;color:#6c6000;padding-left:16px}
+.calentamiento-block ul li{margin-bottom:4px}
+.enfriamiento-block{background:#e8f4fd;border-radius:10px;padding:14px 16px;margin-top:14px;border-left:4px solid var(--azul)}
+.enfriamiento-block h4{font-size:13px;font-weight:600;color:var(--azul);margin-bottom:8px}
+.enfriamiento-block ul{font-size:12px;color:#2c5f7a;padding-left:16px}
+.enfriamiento-block ul li{margin-bottom:4px}
+.timer-bar{background:var(--verde-pp);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.timer-display{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--verde2);min-width:80px}
+.timer-btns{display:flex;gap:8px}
+.timer-btn{padding:7px 14px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+.t-start{background:var(--verde);color:#fff}
+.t-start:hover{background:var(--verde2)}
+.t-pause{background:var(--amarillo);color:#fff}
+.t-reset{background:var(--gris-c);color:var(--texto)}
+.prog-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px}
+.prog-dia{background:#fff;border-radius:10px;padding:10px 6px;text-align:center;border:2px solid var(--borde);cursor:pointer;transition:all .2s}
+.prog-dia:hover{border-color:var(--verde-c)}
+.prog-dia.done{background:var(--verde);border-color:var(--verde);color:#fff}
+.prog-dia.rest{background:var(--gris-c);border-color:var(--borde)}
+.prog-dia-name{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.prog-dia-icon{font-size:20px}
+.prog-dia-lbl{font-size:10px;margin-top:3px;color:inherit;opacity:.8}
+
+/* ===== PESO CORPORAL ===== */
+.peso-container{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+@media(max-width:768px){.peso-container{grid-template-columns:1fr}}
+.peso-card{background:#fff;border-radius:var(--radio);padding:22px;box-shadow:var(--sombra)}
+.peso-card h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--verde);margin-bottom:16px}
+.peso-form{display:flex;flex-direction:column;gap:12px}
+.peso-field{display:flex;flex-direction:column;gap:5px}
+.peso-field label{font-size:13px;font-weight:500;color:var(--gris)}
+.peso-field input{padding:10px 14px;border:1.5px solid var(--borde);border-radius:var(--radio-sm);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color .2s}
+.peso-field input:focus{border-color:var(--verde)}
+.peso-field input[type=date]{color:var(--texto)}
+.btn-registrar{padding:11px;background:var(--verde);color:#fff;border:none;border-radius:var(--radio-sm);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s;width:100%}
+.btn-registrar:hover{background:var(--verde2)}
+.peso-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.ps-box{background:var(--gris-c);border-radius:10px;padding:12px 8px;text-align:center}
+.ps-val{font-size:22px;font-weight:700;display:block;font-family:'Playfair Display',serif}
+.ps-lbl{font-size:11px;color:var(--gris);margin-top:2px}
+.ps-box.meta .ps-val{color:var(--azul)}
+.ps-box.actual .ps-val{color:var(--verde)}
+.ps-box.diff .ps-val{color:var(--naranja)}
+.peso-log{max-height:320px;overflow-y:auto}
+.peso-log-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;margin-bottom:6px;background:var(--gris-c)}
+.peso-log-item:nth-child(1){background:var(--verde-pp);border:1px solid var(--verde-p)}
+.peso-log-date{font-size:13px;color:var(--gris)}
+.peso-log-val{font-size:16px;font-weight:600;color:var(--verde2)}
+.peso-log-diff{font-size:12px;font-weight:500;padding:3px 8px;border-radius:20px}
+.diff-pos{background:#d4edda;color:#155724}
+.diff-neg{background:#f8d7da;color:#721c24}
+.diff-zer{background:var(--gris-cc);color:var(--gris)}
+.peso-log-del{background:none;border:none;cursor:pointer;color:var(--gris2);font-size:14px;padding:2px 6px;border-radius:4px}
+.peso-log-del:hover{color:var(--rojo);background:#f8d7da}
+.chart-area{width:100%;height:220px;position:relative;margin-top:8px}
+.chart-area canvas{width:100%!important}
+.empty-log{text-align:center;padding:30px;color:var(--gris);font-size:14px}
+
+/* ===== CALCULADORA ===== */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:768px){.calc-grid{grid-template-columns:1fr}}
+.calc-card{background:#fff;border-radius:var(--radio);padding:24px;box-shadow:var(--sombra)}
+.calc-card h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--verde);margin-bottom:6px}
+.calc-card p{font-size:13px;color:var(--gris);margin-bottom:18px;line-height:1.5}
+.calc-form{display:flex;flex-direction:column;gap:12px}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-field{display:flex;flex-direction:column;gap:4px}
+.calc-field label{font-size:12px;font-weight:500;color:var(--gris)}
+.calc-field input,.calc-field select{padding:9px 12px;border:1.5px solid var(--borde);border-radius:var(--radio-sm);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;background:#fff;color:var(--texto)}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--verde)}
+.btn-calc{padding:11px;background:var(--naranja);color:#fff;border:none;border-radius:var(--radio-sm);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s;width:100%;margin-top:4px}
+.btn-calc:hover{background:#d4614a}
+.calc-results{background:var(--verde-pp);border-radius:12px;padding:18px;margin-top:16px;display:none}
+.calc-results.show{display:block}
+.calc-result-title{font-size:14px;font-weight:600;color:var(--verde2);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.res-box{background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid var(--verde-p)}
+.res-val{font-size:20px;font-weight:700;color:var(--verde2);display:block;font-family:'Playfair Display',serif}
+.res-lbl{font-size:11px;color:var(--gris);margin-top:2px}
+.res-box.highlight{background:var(--verde);border-color:var(--verde)}
+.res-box.highlight .res-val{color:#fff}
+.res-box.highlight .res-lbl{color:rgba(255,255,255,.8)}
+.imc-bar{margin:14px 0}
+.imc-bar-track{width:100%;height:12px;border-radius:6px;background:linear-gradient(to right,#74c69d 0%,#95d5b2 20%,#52b788 40%,#f4a261 60%,#e76f51 80%,#e63946 100%);position:relative;margin-bottom:6px}
+.imc-marker{position:absolute;top:-4px;width:4px;height:20px;background:var(--verde2);border-radius:2px;transform:translateX(-50%);transition:left .5s}
+.imc-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--gris)}
+.imc-categoria{font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px;display:inline-block;margin-top:8px}
+.macros-ring{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.macro-ring-box{background:#fff;border-radius:10px;padding:10px 6px;text-align:center;border:1px solid var(--borde)}
+.macro-ring-val{font-size:18px;font-weight:700;display:block}
+.macro-ring-lbl{font-size:10px;color:var(--gris)}
+.macro-ring-kcal{font-size:10px;color:var(--gris2)}
+.nivel-actividad{font-size:12px;background:var(--verde-pp);border-radius:8px;padding:10px 12px;color:var(--verde2);margin-top:10px;line-height:1.6}
+.peso-ideal-block{background:#e8f4fd;border-radius:10px;padding:12px 14px;margin-top:10px}
+.peso-ideal-block .title{font-size:12px;font-weight:600;color:var(--azul);margin-bottom:6px}
+.peso-ideal-range{font-size:15px;font-weight:600;color:var(--azul)}
+.peso-ideal-desc{font-size:11px;color:#2c5f7a;margin-top:4px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="switchPage('catalogo')">
+      <div class="logo-icon">🥗</div>
+      <div>
+        <h1>NutriSlim Pro</h1>
+        <span>60+ Recetas Saludables</span>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchPage('catalogo')" id="tab-catalogo">📚 Catálogo</button>
+      <button class="nav-tab" onclick="switchPage('favoritos')" id="tab-favoritos">⭐ Favoritos</button>
+      <button class="nav-tab" onclick="switchPage('plan')" id="tab-plan">📅 Plan Semanal</button>
+      <button class="nav-tab" onclick="switchPage('compras')" id="tab-compras">🛒 Lista de Compras</button>
+      <button class="nav-tab" onclick="switchPage('ejercicio')" id="tab-ejercicio">💪 Calistenia</button>
+      <button class="nav-tab" onclick="switchPage('peso')" id="tab-peso">📊 Mi Progreso</button>
+      <button class="nav-tab" onclick="switchPage('calculadora')" id="tab-calculadora">🧮 Calculadora</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="printAll()">🖨️ Imprimir</button>
+      <button class="btn btn-accent" onclick="exportAll()">📄 PDF</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-tabs">
+  <button class="mobile-tab active" onclick="switchPage('catalogo')" id="mtab-catalogo">📚 Catálogo</button>
+  <button class="mobile-tab" onclick="switchPage('favoritos')" id="mtab-favoritos">⭐ Favoritos</button>
+  <button class="mobile-tab" onclick="switchPage('plan')" id="mtab-plan">📅 Plan</button>
+  <button class="mobile-tab" onclick="switchPage('compras')" id="mtab-compras">🛒 Compras</button>
+  <button class="mobile-tab" onclick="switchPage('ejercicio')" id="mtab-ejercicio">💪 Calistenia</button>
+  <button class="mobile-tab" onclick="switchPage('peso')" id="mtab-peso">📊 Progreso</button>
+  <button class="mobile-tab" onclick="switchPage('calculadora')" id="mtab-calculadora">🧮 Calc.</button>
+</div>
+
+<!-- PAGE: CATÁLOGO -->
+<div class="page active" id="page-catalogo">
+  <div class="stats-row" id="statsRow"></div>
+  <div class="filter-bar">
+    <div class="search-wrap">🔍<input type="text" id="searchInput" placeholder="Buscar receta..." oninput="filterRecipes()"></div>
+    <button class="pill on" onclick="setFilter('todos',this)">Todos</button>
+    <button class="pill" onclick="setFilter('plato',this)">🥘 Platos</button>
+    <button class="pill" onclick="setFilter('postre',this)">🍓 Postres</button>
+    <button class="pill" onclick="setFilter('desayuno',this)">☀️ Desayunos</button>
+    <button class="pill" onclick="setFilter('snack',this)">🍎 Snacks</button>
+    <button class="pill" onclick="setFilter('bebida',this)">🥤 Bebidas</button>
+    <button class="pill" onclick="setFilter('facil',this)">⚡ Fácil</button>
+    <button class="pill" onclick="setFilter('lowcal',this)">🔥 &lt;200 cal</button>
+    <select class="sort-sel" id="sortSelect" onchange="filterRecipes()">
+      <option value="">Ordenar...</option>
+      <option value="cal-asc">Menor calorías</option>
+      <option value="cal-desc">Mayor calorías</option>
+      <option value="prot-desc">Mayor proteína</option>
+      <option value="time-asc">Menor tiempo</option>
+      <option value="fibra-desc">Mayor fibra</option>
+    </select>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec-title">🥘 Platos Principales <span class="badge" id="cntPlatos">30</span></h2>
+  </div>
+  <div class="recipe-grid" id="gridPlatos"></div>
+
+  <div class="divider"><div class="div-line"></div><span>🌿</span><div class="div-line"></div></div>
+  <div class="sec-head">
+    <h2 class="sec-title">🍓 Postres Saludables <span class="badge" id="cntPostres">30</span></h2>
+  </div>
+  <div class="recipe-grid" id="gridPostres"></div>
+
+  <div class="divider"><div class="div-line"></div><span>☀️</span><div class="div-line"></div></div>
+  <div class="sec-head">
+    <h2 class="sec-title">☀️ Desayunos <span class="badge" id="cntDesayunos">10</span></h2>
+  </div>
+  <div class="recipe-grid" id="gridDesayunos"></div>
+
+  <div class="divider"><div class="div-line"></div><span>🍎</span><div class="div-line"></div></div>
+  <div class="sec-head">
+    <h2 class="sec-title">🍎 Snacks <span class="badge" id="cntSnacks">10</span></h2>
+  </div>
+  <div class="recipe-grid" id="gridSnacks"></div>
+
+  <div class="divider"><div class="div-line"></div><span>🥤</span><div class="div-line"></div></div>
+  <div class="sec-head">
+    <h2 class="sec-title">🥤 Bebidas Detox <span class="badge" id="cntBebidas">10</span></h2>
+  </div>
+  <div class="recipe-grid" id="gridBebidas"></div>
+
+  <div id="emptyMsg" class="empty-msg" style="display:none">
+    <div style="font-size:48px">🔍</div>
+    <p>No se encontraron recetas.</p>
+    <button class="btn btn-verde" style="margin:16px auto 0;display:inline-flex" onclick="resetFilters()">Limpiar filtros</button>
+  </div>
+</div>
+
+<!-- PAGE: FAVORITOS -->
+<div class="page" id="page-favoritos">
+  <div class="sec-head" style="margin-bottom:22px">
+    <h2 class="sec-title">⭐ Mis Favoritos</h2>
+  </div>
+  <div id="favContent"></div>
+</div>
+
+<!-- PAGE: PLAN SEMANAL -->
+<div class="page" id="page-plan">
+  <div class="plan-container">
+    <div class="plan-top">
+      <h2>📅 Plan Semanal</h2>
+      <div class="plan-actions">
+        <button class="btn btn-verde" onclick="generatePlan()">🎲 Generar Plan Automático</button>
+        <button class="btn btn-ghost" style="background:var(--azul);color:#fff" onclick="printPlan()">🖨️ Imprimir Plan</button>
+        <button class="btn btn-accent" onclick="sendToShop()">🛒 → Lista de Compras</button>
+      </div>
+    </div>
+    <div style="background:var(--verde-pp);border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--verde2)">
+      💡 Haz clic en cualquier receta del plan para ver sus detalles. El plan incluye desayuno, almuerzo, merienda y cena por día.
+    </div>
+    <div class="plan-grid" id="planGrid"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:20px" id="planStats"></div>
+  </div>
+</div>
+
+<!-- PAGE: LISTA DE COMPRAS -->
+<div class="page" id="page-compras">
+  <div class="shop-container">
+    <div class="shop-top">
+      <h2>🛒 Lista de Compras</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-verde" onclick="checkAll()">✓ Marcar todo</button>
+        <button class="btn" style="background:var(--gris-c);color:var(--texto)" onclick="uncheckAll()">↺ Desmarcar</button>
+        <button class="btn btn-accent" onclick="printShop()">🖨️ Imprimir</button>
+      </div>
+    </div>
+    <div id="shopInfo" class="shop-info">Lista vacía. Ve a <strong>Plan Semanal</strong> y haz clic en "→ Lista de Compras" para generar automáticamente.</div>
+    <div id="shopProgress" style="display:none" class="shop-progress">
+      <div class="prog-bar-wrap"><div class="prog-bar" id="progBar" style="width:0%"></div></div>
+      <span class="prog-text" id="progText">0 / 0 comprados</span>
+    </div>
+    <div id="shopList"></div>
+  </div>
+</div>
+
+<!-- PAGE: CALISTENIA -->
+<div class="page" id="page-ejercicio">
+  <div class="ej-hero">
+    <h2>💪 Rutinas de Calistenia</h2>
+    <p>Ejercicios con tu propio peso corporal para acelerar la pérdida de peso y desarrollar fuerza. Sin equipamiento, en casa o al aire libre.</p>
+  </div>
+
+  <!-- Progreso semanal -->
+  <div style="background:#fff;border-radius:var(--radio);padding:20px 22px;box-shadow:var(--sombra);margin-bottom:24px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+      <h3 style="font-family:'Playfair Display',serif;font-size:18px;color:var(--verde)">📆 Mi Progreso Semanal</h3>
+      <button class="btn" style="background:var(--gris-c);color:var(--texto);font-size:12px" onclick="resetProgreso()">↺ Reiniciar semana</button>
+    </div>
+    <div class="prog-semana" id="progSemana"></div>
+    <div style="display:flex;gap:16px;font-size:12px;color:var(--gris)">
+      <span>🟢 Entrenamiento completado</span>
+      <span>⬜ Pendiente</span>
+      <span>😴 Descanso</span>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="ej-filters" id="ejFilters">
+    <span style="font-size:13px;font-weight:500;color:var(--gris);align-self:center">Nivel:</span>
+    <button class="ej-pill on" onclick="setEjFilter('nivel','todos',this)">Todos</button>
+    <button class="ej-pill" onclick="setEjFilter('nivel','principiante',this)">🟢 Principiante</button>
+    <button class="ej-pill" onclick="setEjFilter('nivel','intermedio',this)">🟡 Intermedio</button>
+    <button class="ej-pill naranja" onclick="setEjFilter('nivel','avanzado',this)">🔴 Avanzado</button>
+    <span style="font-size:13px;font-weight:500;color:var(--gris);align-self:center;margin-left:8px">Objetivo:</span>
+    <button class="ej-pill on" onclick="setEjFilter('obj','todos',this)">Todos</button>
+    <button class="ej-pill" onclick="setEjFilter('obj','perdida',this)">🔥 Pérdida de peso</button>
+    <button class="ej-pill" onclick="setEjFilter('obj','fuerza',this)">💪 Fuerza</button>
+    <button class="ej-pill azul" onclick="setEjFilter('obj','flexibilidad',this)">🧘 Flexibilidad</button>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec-title">🏋️ Rutinas <span class="badge" id="ejCount">18</span></h2>
+    <button class="btn btn-verde" onclick="printEjercicios()">🖨️ Imprimir rutinas</button>
+  </div>
+  <div class="ej-grid" id="ejGrid"></div>
+</div>
+
+<!-- PAGE: PROGRESO DE PESO -->
+<div class="page" id="page-peso">
+  <div class="sec-head" style="margin-bottom:22px">
+    <h2 class="sec-title">📊 Mi Progreso de Peso</h2>
+    <button class="btn" style="background:var(--gris-c);color:var(--texto)" onclick="exportPesoCSV()">📥 Exportar CSV</button>
+  </div>
+
+  <div class="peso-container">
+    <!-- Registro -->
+    <div class="peso-card">
+      <h3>➕ Registrar peso</h3>
+      <div class="peso-form">
+        <div class="peso-field">
+          <label>Fecha</label>
+          <input type="date" id="pesoFecha">
+        </div>
+        <div class="peso-field">
+          <label>Peso (kg)</label>
+          <input type="number" id="pesoKg" placeholder="Ej: 75.5" step="0.1" min="30" max="300">
+        </div>
+        <div class="peso-field">
+          <label>Meta de peso (kg)</label>
+          <input type="number" id="pesoMeta" placeholder="Ej: 68.0" step="0.1" min="30" max="300">
+        </div>
+        <div class="peso-field">
+          <label>Nota (opcional)</label>
+          <input type="text" id="pesoNota" placeholder="Ej: Después de desayunar, empecé dieta...">
+        </div>
+        <button class="btn-registrar" onclick="registrarPeso()">✅ Registrar</button>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="peso-card">
+      <h3>📈 Resumen</h3>
+      <div class="peso-stats-row" id="pesoStats">
+        <div class="ps-box actual"><span class="ps-val" id="pesoActual">—</span><span class="ps-lbl">Peso actual (kg)</span></div>
+        <div class="ps-box meta"><span class="ps-val" id="pesoMetaDisp">—</span><span class="ps-lbl">Meta (kg)</span></div>
+        <div class="ps-box diff"><span class="ps-val" id="pesoDiff">—</span><span class="ps-lbl">Por perder (kg)</span></div>
+      </div>
+      <div class="chart-area">
+        <canvas id="pesoChart"></canvas>
+      </div>
+      <div id="pesoEmpty" class="empty-log" style="display:none">
+        <p>📝 Registra tu primer peso para ver la gráfica</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <div class="peso-card" style="margin-bottom:24px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <h3 style="margin-bottom:0">📋 Historial</h3>
+      <button class="btn" style="background:#f8d7da;color:#721c24;font-size:12px" onclick="limpiarPeso()">🗑️ Limpiar todo</button>
+    </div>
+    <div class="peso-log" id="pesoLog">
+      <div class="empty-log"><p>Aún no hay registros. Añade tu primer peso arriba.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: CALCULADORA -->
+<div class="page" id="page-calculadora">
+  <div class="sec-head" style="margin-bottom:22px">
+    <h2 class="sec-title">🧮 Calculadora de Salud</h2>
+  </div>
+
+  <div class="calc-grid">
+    <!-- IMC + TDEE + Macros -->
+    <div class="calc-card">
+      <h3>🔢 IMC, Calorías y Macros</h3>
+      <p>Calcula tu Índice de Masa Corporal, calorías diarias necesarias (TDEE), macronutrientes recomendados y tu peso ideal.</p>
+      <div class="calc-form">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Sexo</label>
+            <select id="cSexo">
+              <option value="m">Masculino</option>
+              <option value="f">Femenino</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Edad (años)</label>
+            <input type="number" id="cEdad" placeholder="30" min="15" max="90">
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Peso actual (kg)</label>
+            <input type="number" id="cPeso" placeholder="75" step="0.1">
+          </div>
+          <div class="calc-field">
+            <label>Talla (cm)</label>
+            <input type="number" id="cTalla" placeholder="170">
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>Nivel de actividad física</label>
+          <select id="cActividad">
+            <option value="1.2">Sedentario (sin ejercicio)</option>
+            <option value="1.375">Ligero (1-3 días/semana)</option>
+            <option value="1.55" selected>Moderado (3-5 días/semana)</option>
+            <option value="1.725">Activo (6-7 días/semana)</option>
+            <option value="1.9">Muy activo (ejercicio intenso diario)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Objetivo</label>
+          <select id="cObjetivo">
+            <option value="deficit">Perder peso (déficit 500 kcal)</option>
+            <option value="mantener">Mantener peso</option>
+            <option value="ganar">Ganar músculo (superávit 300 kcal)</option>
+          </select>
+        </div>
+        <button class="btn-calc" onclick="calcularTodo()">🧮 Calcular</button>
+
+        <div class="calc-results" id="calcResults">
+          <div class="calc-result-title">✅ Tus resultados personalizados</div>
+
+          <!-- IMC -->
+          <div style="margin-bottom:14px">
+            <div style="font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Índice de Masa Corporal (IMC)</div>
+            <div class="result-grid">
+              <div class="res-box highlight">
+                <span class="res-val" id="rIMC">—</span>
+                <span class="res-lbl">IMC</span>
+              </div>
+              <div class="res-box">
+                <span class="res-val" id="rCategoria" style="font-size:14px">—</span>
+                <span class="res-lbl">Categoría</span>
+              </div>
+            </div>
+            <div class="imc-bar">
+              <div class="imc-bar-track">
+                <div class="imc-marker" id="imcMarker" style="left:0%"></div>
+              </div>
+              <div class="imc-labels">
+                <span>Bajo peso</span><span>Normal</span><span>Sobrepeso</span><span>Obesidad</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calorías -->
+          <div style="margin-bottom:14px">
+            <div style="font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Calorías diarias</div>
+            <div class="result-grid">
+              <div class="res-box">
+                <span class="res-val" id="rTMB">—</span>
+                <span class="res-lbl">TMB (metabolismo basal)</span>
+              </div>
+              <div class="res-box highlight">
+                <span class="res-val" id="rTDEE">—</span>
+                <span class="res-lbl">TDEE (con actividad)</span>
+              </div>
+            </div>
+            <div class="result-grid">
+              <div class="res-box">
+                <span class="res-val" id="rObjetivoCal" style="color:var(--naranja)">—</span>
+                <span class="res-lbl" id="rObjetivoLbl">Calorías objetivo</span>
+              </div>
+              <div class="res-box">
+                <span class="res-val" id="rTiempo" style="color:var(--azul)">—</span>
+                <span class="res-lbl">Tiempo estimado meta</span>
+              </div>
+            </div>
+            <div class="nivel-actividad" id="rActividadDesc"></div>
+          </div>
+
+          <!-- Macros -->
+          <div style="margin-bottom:14px">
+            <div style="font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Macronutrientes recomendados / día</div>
+            <div class="macros-ring">
+              <div class="macro-ring-box">
+                <span class="macro-ring-val" style="color:var(--verde)" id="rProt">—g</span>
+                <div class="macro-ring-lbl">Proteína</div>
+                <div class="macro-ring-kcal" id="rProtKcal"></div>
+              </div>
+              <div class="macro-ring-box">
+                <span class="macro-ring-val" style="color:var(--amarillo)" id="rCarbs">—g</span>
+                <div class="macro-ring-lbl">Carbohidratos</div>
+                <div class="macro-ring-kcal" id="rCarbsKcal"></div>
+              </div>
+              <div class="macro-ring-box">
+                <span class="macro-ring-val" style="color:var(--naranja)" id="rGrasa">—g</span>
+                <div class="macro-ring-lbl">Grasas</div>
+                <div class="macro-ring-kcal" id="rGrasaKcal"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peso ideal -->
+          <div class="peso-ideal-block">
+            <div class="title">⚖️ Rango de peso ideal (IMC 18.5 – 24.9)</div>
+            <div class="peso-ideal-range" id="rPesoIdeal">—</div>
+            <div class="peso-ideal-desc" id="rPesoIdealDesc"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel tips + info -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="calc-card">
+        <h3>💡 ¿Cómo usar la calculadora?</h3>
+        <div style="font-size:13px;color:var(--gris);line-height:1.8">
+          <p style="margin-bottom:10px"><strong style="color:var(--verde2)">IMC:</strong> Índice de Masa Corporal. Relaciona peso y talla. Útil como referencia, no es diagnóstico médico.</p>
+          <p style="margin-bottom:10px"><strong style="color:var(--verde2)">TMB:</strong> Tasa Metabólica Basal — las calorías que tu cuerpo necesita en reposo total.</p>
+          <p style="margin-bottom:10px"><strong style="color:var(--verde2)">TDEE:</strong> Total Daily Energy Expenditure — calorías totales incluyendo tu actividad física.</p>
+          <p style="margin-bottom:10px"><strong style="color:var(--verde2)">Macros:</strong> Proteínas, carbohidratos y grasas en gramos diarios según tu objetivo.</p>
+          <p><strong style="color:var(--verde2)">Fórmula:</strong> Se usa la ecuación de Mifflin-St Jeor, la más precisa actualmente.</p>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <h3>🗂️ Categorías IMC</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:3px;background:#74c69d;display:inline-block"></span><span>Bajo peso: &lt; 18.5</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:3px;background:#52b788;display:inline-block"></span><span>Normal: 18.5 – 24.9</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:3px;background:#f4a261;display:inline-block"></span><span>Sobrepeso: 25 – 29.9</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:3px;background:#e76f51;display:inline-block"></span><span>Obesidad I: 30 – 34.9</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:3px;background:#e63946;display:inline-block"></span><span>Obesidad II+: ≥ 35</span></div>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <h3>⚡ Distribución de macros por objetivo</h3>
+        <div style="font-size:12px;color:var(--gris);line-height:1.8">
+          <div style="margin-bottom:8px"><strong style="color:var(--naranja)">🔥 Pérdida de peso:</strong><br>Proteína 35% · Carbos 35% · Grasas 30%</div>
+          <div style="margin-bottom:8px"><strong style="color:var(--verde)">⚖️ Mantener peso:</strong><br>Proteína 25% · Carbos 45% · Grasas 30%</div>
+          <div><strong style="color:var(--azul)">💪 Ganar músculo:</strong><br>Proteína 30% · Carbos 45% · Grasas 25%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EJERCICIO -->
+<div class="overlay" id="ejOverlay" onclick="closeEjOverlay(event)">
+  <div class="modal" id="ejModalContent">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-ttl" id="ejMTitle"></div>
+        <div class="modal-sub" id="ejMSub"></div>
+      </div>
+      <button class="close-btn" onclick="closeEjModal()">✕</button>
+    </div>
+    <div class="modal-body" id="ejMBody"></div>
+    <div class="modal-ftr">
+      <button class="btn" style="background:var(--verde);color:#fff" id="ejDoneBtn" onclick="marcarRutinaHecha()">✅ Marcar como hecha</button>
+      <button class="btn btn-print" onclick="printRutina()">🖨️ Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RECETA -->
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-ttl" id="mTitle"></div>
+        <div class="modal-sub" id="mSub"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-ftr">
+      <button class="btn btn-fav2" id="favBtn" onclick="toggleFavFromModal()">⭐ Favorito</button>
+      <button class="btn btn-plan" onclick="addToPlanFromModal()">📅 Añadir al Plan</button>
+      <button class="btn btn-print" onclick="printRecipe()">🖨️ Imprimir</button>
+      <button class="btn btn-pdf" onclick="exportSinglePDF()">📄 PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIF -->
+<div class="notif" id="notif"></div>
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ========== DATA ==========
+const RECETAS = [
+  // PLATOS (30)
+  {id:1,tipo:"plato",emoji:"🥗",nombre:"Ensalada César con Pollo a la Plancha",desc:"Lechuga romana crujiente con pollo tierno, aderezo ligero y toque de limón.",cal:280,prot:32,fibra:4,grasa:8,tiempo:20,dif:"Fácil",ing:["200g pechuga de pollo","4 hojas romaine","2 cdas parmesano rallado","1 rebanada pan integral","1 cda aceite de oliva","Jugo de 1 limón","1 ajo picado","1 cda mostaza dijon","Pimienta","Sal"],pasos:["Sazona el pollo con sal, pimienta y ajo. Cocina a la plancha 6 min por lado.","Corta el pan en cubitos y tuéstalos en sartén sin aceite.","Mezcla aceite, limón, mostaza y parmesano para el aderezo.","Trocea la lechuga, agrega el pollo en tiras y crutones.","Vierte el aderezo y sirve de inmediato."]},
+  {id:2,tipo:"plato",emoji:"🍲",nombre:"Sopa de Lentejas con Espinacas",desc:"Caldo reconfortante rico en proteína vegetal y hierro.",cal:245,prot:18,fibra:12,grasa:4,tiempo:35,dif:"Fácil",ing:["1 taza lentejas rojas","2 tazas espinacas","1 tomate picado","1 zanahoria","1 cebolla","2 dientes ajo","1 cda comino","1/2 cda cúrcuma","Sal y pimienta","Cilantro"],pasos:["Sofríe cebolla y ajo hasta transparentar.","Agrega zanahoria, tomate, comino y cúrcuma. Cocina 3 min.","Añade lentejas y 4 tazas de agua. Lleva a hervor.","Cocina 20 min. Agrega espinacas al final.","Ajusta sazón y sirve con cilantro."]},
+  {id:3,tipo:"plato",emoji:"🐟",nombre:"Salmón al Horno con Espárragos",desc:"Filetes de salmón jugosos con espárragos al limón, altos en omega-3.",cal:320,prot:38,fibra:5,grasa:14,tiempo:25,dif:"Fácil",ing:["180g filete salmón","200g espárragos","1 limón","2 cdas aceite de oliva","2 dientes ajo","Eneldo fresco","Sal y pimienta","1 cda salsa de soja"],pasos:["Precalienta el horno a 200°C.","Mezcla aceite, ajo, eneldo y soja para marinar.","Coloca salmón y espárragos en bandeja con papel manteca.","Marina y hornea 18-20 minutos.","Sirve con rodajas de limón."]},
+  {id:4,tipo:"plato",emoji:"🥙",nombre:"Bowl de Quinoa y Vegetales Asados",desc:"Bowl completo con quinoa, verduras coloridas y aderezo de tahini light.",cal:360,prot:15,fibra:10,grasa:10,tiempo:30,dif:"Fácil",ing:["1/2 taza quinoa","1 zucchini","1 pimiento rojo","1 taza brócoli","1 cda tahini","2 cdas limón","1 cda aceite de oliva","Sal, pimienta","Comino","Perejil"],pasos:["Cocina la quinoa en 1 taza de agua con sal, 15 min.","Corta verduras, sazona y asa en horno 200°C por 20 min.","Mezcla tahini, limón y agua para el aderezo.","Arma el bowl: quinoa, vegetales y aderezo.","Termina con perejil picado."]},
+  {id:5,tipo:"plato",emoji:"🍗",nombre:"Pollo al Curry con Coliflor",desc:"Curry ligero con leche de coco reducida en grasa, lleno de especias.",cal:295,prot:34,fibra:6,grasa:9,tiempo:35,dif:"Media",ing:["200g pechuga pollo en cubos","2 tazas coliflor","1/2 taza leche de coco light","1 cebolla","2 tomates","2 cdas curry","1 cdita jengibre","Sal","Cilantro"],pasos:["Sofríe cebolla con jengibre hasta dorar.","Agrega pollo y sella 5 min.","Incorpora tomates, curry y leche de coco. Cocina 5 min.","Agrega coliflor, tapa y cocina 12 min.","Sirve con cilantro."]},
+  {id:6,tipo:"plato",emoji:"🥚",nombre:"Omelette Mediterráneo",desc:"Tortilla de claras con tomate, aceitunas, espinacas y queso feta.",cal:210,prot:24,fibra:3,grasa:9,tiempo:15,dif:"Fácil",ing:["3 claras de huevo","1 huevo entero","1/4 taza espinacas","5 aceitunas kalamata","2 cdas queso feta","1 tomate cherry","Orégano","Sal y pimienta","Spray aceite"],pasos:["Bate claras y huevo con sal y pimienta.","Engrasa sartén con spray y calienta.","Vierte huevo, agrega espinacas, tomate, aceitunas y feta.","Dobla cuando los bordes estén firmes.","Sirve caliente con orégano."]},
+  {id:7,tipo:"plato",emoji:"🦐",nombre:"Wok de Camarones con Verduras",desc:"Salteado rápido de camarones con brócoli y salsa de jengibre.",cal:240,prot:28,fibra:5,grasa:6,tiempo:15,dif:"Fácil",ing:["200g camarones pelados","1 taza brócoli","1 zanahoria en juliana","1/2 pimiento amarillo","2 dientes ajo","1 cdita jengibre","2 cdas soja baja en sodio","1 cdita aceite sésamo","Cebollín"],pasos:["Calienta wok a fuego alto.","Saltea ajo y jengibre 30 segundos.","Agrega camarones 3 min.","Incorpora verduras 4 min crujientes.","Agrega soja y sésamo. Sirve con cebollín."]},
+  {id:8,tipo:"plato",emoji:"🫘",nombre:"Tacos de Frijoles Negros",desc:"Tacos light con tortillas de maíz, ricos en fibra y grasas buenas.",cal:310,prot:14,fibra:11,grasa:10,tiempo:20,dif:"Fácil",ing:["1 taza frijoles negros cocidos","4 tortillas maíz pequeñas","1/2 aguacate","1 tomate picado","1/4 cebolla morada","Cilantro","Jugo de lima","Comino","Sal"],pasos:["Sazona frijoles con comino y sal. Calienta en sartén.","Aplasta algunos frijoles para textura cremosa.","Calienta tortillas sin aceite.","Arma tacos con frijoles, aguacate, tomate y cebolla.","Termina con cilantro y lima."]},
+  {id:9,tipo:"plato",emoji:"🐔",nombre:"Pechuga Rellena de Espinacas",desc:"Pechuga jugosa rellena con espinacas y ricotta ligera, al horno.",cal:290,prot:40,fibra:2,grasa:8,tiempo:40,dif:"Media",ing:["200g pechuga de pollo","1/2 taza ricotta light","1 taza espinacas","2 dientes ajo","Nuez moscada","Sal y pimienta","1 cda aceite","Tomillo"],pasos:["Saltea espinacas con ajo. Deja enfriar.","Mezcla espinacas con ricotta, sal y nuez moscada.","Corta pechuga en mariposa y rellena.","Cierra con palillos, sazona con aceite y tomillo.","Hornea 190°C por 25 min."]},
+  {id:10,tipo:"plato",emoji:"🥕",nombre:"Crema de Zanahoria y Jengibre",desc:"Crema suave y saciante con zanahoria, jengibre y leche de coco light.",cal:160,prot:4,fibra:6,grasa:5,tiempo:30,dif:"Fácil",ing:["4 zanahorias grandes","1 cebolla","2 dientes ajo","Jengibre fresco","1/4 taza leche coco light","3 tazas caldo verduras","1 cda aceite","Sal, pimienta","Semillas calabaza"],pasos:["Sofríe cebolla, ajo y jengibre.","Agrega zanahoria y caldo. Hierve 20 min.","Licúa hasta crema suave.","Incorpora leche de coco, ajusta sazón.","Sirve con semillas de calabaza."]},
+  {id:11,tipo:"plato",emoji:"🌮",nombre:"Ensalada de Pollo con Mango",desc:"Ensalada tropical con pollo, mango, pepino y aderezo de lima.",cal:270,prot:28,fibra:4,grasa:6,tiempo:20,dif:"Fácil",ing:["180g pollo cocido","1/2 mango en cubos","1 pepino","1/4 cebolla morada","Cilantro","Jugo de 2 limas","1 cdita aceite oliva","Sal, pimienta","Lechuga mixta"],pasos:["Mezcla lima, aceite, sal para el aderezo.","Combina pollo, mango y pepino.","Agrega cebolla y cilantro.","Vierte aderezo.","Sirve sobre lechuga."]},
+  {id:12,tipo:"plato",emoji:"🐟",nombre:"Ceviche de Atún con Aguacate",desc:"Ceviche ligero con atún, aguacate y cítricos. Rico en omega-3.",cal:260,prot:30,fibra:4,grasa:10,tiempo:25,dif:"Media",ing:["200g atún fresco","1/2 aguacate","Jugo de 3 limones","1 tomate","1/4 cebolla morada","Cilantro","Sal","Pimienta"],pasos:["Marina el atún en limón 15 min.","Pica tomate, cebolla y cilantro.","Escurre el atún.","Mezcla con aguacate, aceite, sal.","Sirve frío."]},
+  {id:13,tipo:"plato",emoji:"🥦",nombre:"Estofado de Garbanzos",desc:"Guiso vegano saciante rico en proteína vegetal y fibra.",cal:290,prot:16,fibra:13,grasa:6,tiempo:35,dif:"Fácil",ing:["1 taza garbanzos cocidos","1 calabacín","1 berenjena","1 tomate","1 cebolla","2 dientes ajo","Pimentón","Cúrcuma","Perejil","1 cda aceite"],pasos:["Sofríe cebolla y ajo.","Agrega berenjena y calabacín 5 min.","Incorpora tomate, pimentón y cúrcuma.","Añade garbanzos y 1 taza agua. Cocina 15 min.","Sirve con perejil."]},
+  {id:14,tipo:"plato",emoji:"🌾",nombre:"Bowl de Arroz Integral con Edamame",desc:"Bowl nutritivo con arroz integral, edamame y aderezo de sésamo.",cal:340,prot:18,fibra:9,grasa:8,tiempo:25,dif:"Fácil",ing:["1/2 taza arroz integral","1/2 taza edamame","1/2 pepino","Zanahoria rallada","2 cdas soja","1 cdita aceite sésamo","Vinagre de arroz","Sésamo","Cebollín"],pasos:["Cocina el arroz integral.","Mezcla soja, sésamo y vinagre para el aderezo.","Corta pepino y ralla zanahoria.","Arma el bowl.","Vierte aderezo y sésamo."]},
+  {id:15,tipo:"plato",emoji:"🦪",nombre:"Tilapia a la Plancha con Salsa Verde",desc:"Pescado blanco magro con salsa verde de cilantro y jalapeño.",cal:220,prot:35,fibra:2,grasa:6,tiempo:20,dif:"Fácil",ing:["200g filete tilapia","1 taza cilantro","1 jalapeño","2 dientes ajo","Jugo de 2 limas","1 cda aceite","Sal y pimienta","1/2 aguacate"],pasos:["Sazona la tilapia.","Licúa cilantro, jalapeño, ajo, lima y aceite.","Cocina a la plancha 4 min por lado.","Sirve con la salsa verde.","Acompaña con aguacate."]},
+  {id:16,tipo:"plato",emoji:"🫑",nombre:"Pimientos Rellenos de Quinoa",desc:"Pimientos coloridos al horno con quinoa, maíz y especias.",cal:285,prot:14,fibra:8,grasa:6,tiempo:45,dif:"Media",ing:["2 pimientos grandes","3/4 taza quinoa cocida","1/3 taza maíz","1/4 taza frijoles negros","1/4 cebolla","1 tomate","Comino","Sal, pimienta","Queso cottage","Cilantro"],pasos:["Corta pimientos por mitad, retira semillas.","Mezcla quinoa, maíz, frijoles, tomate, cebolla y comino.","Rellena los pimientos.","Hornea 190°C 25 min cubiertos.","Destapa 5 min y sirve con cilantro."]},
+  {id:17,tipo:"plato",emoji:"🥣",nombre:"Sopa de Tomate y Albahaca",desc:"Sopa clásica de tomate casera, cremosa y ligera.",cal:150,prot:5,fibra:5,grasa:5,tiempo:30,dif:"Fácil",ing:["4 tomates maduros","1 cebolla","3 dientes ajo","1 taza caldo verduras","1/4 taza albahaca","1 cda aceite","Sal, pimienta","Parmesano rallado"],pasos:["Sofríe cebolla y ajo.","Agrega tomates picados 15 min.","Vierte caldo y hierve 5 min.","Agrega albahaca y licúa.","Sirve con parmesano."]},
+  {id:18,tipo:"plato",emoji:"🍜",nombre:"Fideos de Calabacín con Boloñesa de Pavo",desc:"Pasta de calabacín con salsa de pavo molido y tomate.",cal:295,prot:35,fibra:5,grasa:8,tiempo:25,dif:"Fácil",ing:["2 calabacines grandes","200g pavo molido","1 tomate triturado","1 cebolla pequeña","2 dientes ajo","Zanahoria rallada","Orégano","Sal, pimienta","Aceite","Albahaca"],pasos:["Espiralizá el calabacín.","Sofríe cebolla, ajo y zanahoria.","Agrega pavo y dora bien.","Incorpora tomate y orégano 10 min.","Saltea fideos 2 min y sirve con salsa."]},
+  {id:19,tipo:"plato",emoji:"🥩",nombre:"Ensalada de Ternera Magra con Rúcula",desc:"Ensalada gourmet con ternera a la plancha y parmesano.",cal:310,prot:36,fibra:3,grasa:12,tiempo:20,dif:"Fácil",ing:["180g lomo de ternera magro","2 tazas rúcula","20g parmesano en láminas","1/2 limón","1 cda aceite oliva","Sal gruesa","Pimienta negra","Mostaza dijon","Tomates cherry"],pasos:["Sazona ternera con sal y pimienta gruesa.","Cocina a plancha muy caliente 2-3 min por lado. Reposa.","Mezcla aceite, limón y mostaza.","Arma con rúcula, cherry y parmesano.","Corta ternera en láminas y añade aderezo."]},
+  {id:20,tipo:"plato",emoji:"🫛",nombre:"Dhal de Lentejas Rojas",desc:"Guiso indio especiado con lentejas, muy proteico.",cal:250,prot:17,fibra:11,grasa:5,tiempo:30,dif:"Fácil",ing:["3/4 taza lentejas rojas","1 tomate","1 cebolla","3 dientes ajo","Cúrcuma","Comino en semillas","Garam masala","Jengibre","1 cda aceite coco","Sal","Cilantro"],pasos:["Hierve lentejas en 2 tazas agua con cúrcuma.","Sofríe semillas comino hasta chisporrotear.","Agrega cebolla, ajo y jengibre 5 min.","Incorpora tomate y garam masala.","Mezcla con lentejas. Sirve con cilantro."]},
+  {id:21,tipo:"plato",emoji:"🍤",nombre:"Camarones al Ajillo Light",desc:"Camarones con mucho ajo, limón y toque de chile, sin freír.",cal:200,prot:30,fibra:1,grasa:6,tiempo:15,dif:"Fácil",ing:["250g camarones pelados","5 dientes ajo laminados","1 chile seco","Jugo de 1 limón","1 cda aceite oliva","Perejil","Sal y pimienta"],pasos:["Calienta aceite. Dora ajo y chile.","Agrega camarones, sazona.","Cocina 2-3 min hasta rosados.","Vierte limón. Cocina 1 min.","Sirve con perejil."]},
+  {id:22,tipo:"plato",emoji:"🥗",nombre:"Tabbouleh de Quinoa",desc:"Versión sin gluten del clásico tabbouleh con quinoa y menta.",cal:210,prot:9,fibra:7,grasa:7,tiempo:20,dif:"Fácil",ing:["1/2 taza quinoa cocida","1 taza perejil picado fino","1/4 taza menta","2 tomates picados","1/4 pepino","Jugo limón","Aceite oliva","Sal y pimienta","Cebolla verde"],pasos:["Cocina quinoa y deja enfriar.","Pica muy fino perejil, menta, tomate y pepino.","Mezcla aceite y limón.","Combina todo en bol.","Refrigera 15 min y sirve frío."]},
+  {id:23,tipo:"plato",emoji:"🐓",nombre:"Muslo de Pollo al Romero",desc:"Muslo sin piel al horno con romero, ajo y limón.",cal:280,prot:33,fibra:1,grasa:12,tiempo:45,dif:"Fácil",ing:["2 muslos pollo sin piel","3 ramitas romero","4 dientes ajo","Jugo limón","1 cda aceite","Pimentón ahumado","Sal y pimienta"],pasos:["Mezcla aceite, ajo, limón, romero y pimentón.","Marina el pollo al menos 30 min.","Hornea 200°C 35-40 min.","Últimos 5 min, pon el grill.","Sirve con jugos del asado."]},
+  {id:24,tipo:"plato",emoji:"🫐",nombre:"Ensalada de Espinacas y Fresas",desc:"Ensalada colorida con fresas, nueces y vinagreta balsámica.",cal:230,prot:8,fibra:6,grasa:12,tiempo:10,dif:"Fácil",ing:["3 tazas espinacas baby","1 taza fresas en rodajas","1/4 taza nueces tostadas","2 cdas queso de cabra","2 cdas vinagre balsámico","1 cda aceite oliva","1 cdita miel","Sal y pimienta"],pasos:["Mezcla vinagre, aceite y miel.","Tuesta nueces 3 min sin aceite.","Coloca espinacas en bol.","Agrega fresas, nueces y queso.","Vierte vinagreta y mezcla."]},
+  {id:25,tipo:"plato",emoji:"🥬",nombre:"Wrap de Lechuga con Tofu",desc:"Wraps frescos asiáticos con tofu salteado y salsa de maní.",cal:255,prot:18,fibra:5,grasa:11,tiempo:20,dif:"Fácil",ing:["200g tofu firme","6 hojas lechuga","1 zanahoria rallada","1 pepino en juliana","Cebollín","2 cdas pasta maní","2 cdas soja","Jengibre rallado","Aceite sésamo","Lima"],pasos:["Dora el tofu en sartén seca.","Mezcla maní, soja, jengibre y sésamo con agua.","Arma wraps: lechuga, tofu, zanahoria, pepino.","Agrega salsa de maní.","Sirve con lima."]},
+  {id:26,tipo:"plato",emoji:"🍄",nombre:"Risotto de Coliflor con Hongos",desc:"Risotto sin arroz, cremoso y bajo en carbohidratos.",cal:200,prot:10,fibra:7,grasa:8,tiempo:25,dif:"Media",ing:["1/2 coliflor grande","200g champiñones mixtos","1 cebolla","3 dientes ajo","Caldo verduras","2 cdas parmesano","1 cda aceite","Tomillo","Sal, pimienta","Perejil"],pasos:["Procesa la coliflor hasta tipo arroz.","Sofríe cebolla y ajo.","Agrega hongos hasta dorar.","Incorpora coliflor y caldo 8 min.","Agrega parmesano y sirve con perejil."]},
+  {id:27,tipo:"plato",emoji:"🐠",nombre:"Ceviche de Camarones Tropical",desc:"Ceviche colorido con mango, aguacate y leche de tigre cítrica.",cal:235,prot:26,fibra:4,grasa:7,tiempo:30,dif:"Media",ing:["250g camarones cocidos","1/2 mango","1/2 aguacate","1 pepino","1/4 cebolla morada","Jugo 4 limas","1 ají amarillo","Cilantro","Sal"],pasos:["Corta camarones por mitad.","Marina en lima y ají 10 min.","Agrega mango, pepino y cebolla.","Incorpora aguacate al final.","Sirve frío con cilantro."]},
+  {id:28,tipo:"plato",emoji:"🌿",nombre:"Pollo Thai con Albahaca",desc:"Salteado Thai de pollo molido con albahaca fresca.",cal:270,prot:36,fibra:2,grasa:8,tiempo:15,dif:"Fácil",ing:["200g pollo molido","1 taza albahaca","3 dientes ajo","2 chiles rojos","2 cdas salsa ostras light","1 cda soja","Aceite","Arroz coliflor"],pasos:["Calienta wok a fuego alto.","Saltea ajo y chile 30 seg.","Agrega pollo molido y dora.","Añade ostras y soja.","Agrega albahaca. Sirve sobre coliflor."]},
+  {id:29,tipo:"plato",emoji:"🥑",nombre:"Ensalada Niçoise Ligera",desc:"Ensalada francesa con atún, huevo, ejotes y aceitunas.",cal:320,prot:30,fibra:7,grasa:13,tiempo:25,dif:"Media",ing:["1 lata atún en agua","2 huevos duros","100g ejotes blanqueados","1 tomate","6 aceitunas negras","Lechuga mixta","Alcaparras","Aderezo oliva+mostaza+limón"],pasos:["Hierve huevos 10 min. Blanquea ejotes 3 min.","Prepara aderezo.","Dispón lechuga en plato.","Coloca atún, huevos, ejotes, tomate y aceitunas.","Vierte aderezo y alcaparras."]},
+  {id:30,tipo:"plato",emoji:"🌶️",nombre:"Sopa de Miso con Tofu",desc:"Sopa japonesa ligera con tofu, algas y probióticos.",cal:120,prot:12,fibra:3,grasa:4,tiempo:15,dif:"Fácil",ing:["2 cdas pasta miso","100g tofu sedoso","1 taza algas wakame","2 tazas caldo dashi","Cebollín","Semillas sésamo"],pasos:["Rehidrata el wakame 5 min.","Calienta caldo sin hervir.","Disuelve miso en caldo frío y mezcla.","Agrega tofu en cubos y alga.","Sirve caliente con cebollín y sésamo."]},
+
+  // POSTRES (30)
+  {id:31,tipo:"postre",emoji:"🍓",nombre:"Mousse de Fresas Sin Azúcar",desc:"Mousse ligero con fresas frescas y yogur griego sin azúcar añadida.",cal:120,prot:8,fibra:2,grasa:3,tiempo:15,dif:"Fácil",ing:["1 taza fresas","3/4 taza yogur griego 0%","1 cda miel","1 cdita vainilla","1 cdita gelatina","2 cdas agua","Menta"],pasos:["Hidrata gelatina 5 min, calienta y disuelve.","Licúa fresas con miel y vainilla.","Mezcla con yogur.","Incorpora gelatina tibia.","Refrigera 1 hora. Decora con menta."]},
+  {id:32,tipo:"postre",emoji:"🍌",nombre:"Helado de Banana de 1 Ingrediente",desc:"Helado cremoso natural hecho solo con bananas congeladas.",cal:105,prot:1,fibra:3,grasa:0,tiempo:5,dif:"Fácil",ing:["3 bananas maduras congeladas","Opcional: cacao en polvo","Opcional: mantequilla maní","Opcional: canela","Opcional: vainilla"],pasos:["Congela las bananas peladas en trozos 8+ horas.","Procesa hasta cremoso.","Primero granulado, luego suave.","Agrega saborizante y procesa.","Sirve como soft serve o congela 1 hora."]},
+  {id:33,tipo:"postre",emoji:"🍫",nombre:"Trufas de Cacao y Dátiles",desc:"Trufas energéticas sin azúcar con dátiles, cacao y nueces.",cal:90,prot:2,fibra:3,grasa:4,tiempo:20,dif:"Fácil",ing:["10 dátiles sin hueso","3 cdas cacao puro","1/2 taza nueces","1/2 cdita canela","Pizca sal","Coco rallado para cubrir"],pasos:["Remoja dátiles 10 min si están secos.","Procesa nueces. Agrega dátiles y cacao.","Procesa hasta unir como masa.","Forma bolitas.","Rueda en coco. Refrigera 30 min."]},
+  {id:34,tipo:"postre",emoji:"🍎",nombre:"Manzanas Horneadas con Canela",desc:"Postre cálido con manzanas, canela y nueces. Sin azúcar añadida.",cal:130,prot:2,fibra:5,grasa:4,tiempo:30,dif:"Fácil",ing:["2 manzanas medianas","1 cdita canela","1 cda nueces","1 cda pasas","1 cda miel","1/2 cdita vainilla","Nuez moscada"],pasos:["Precalienta 180°C.","Retira corazón sin cortar la base.","Mezcla nueces, pasas, canela y vainilla.","Rellena y agrega miel.","Hornea 25 min hasta tiernas."]},
+  {id:35,tipo:"postre",emoji:"🥛",nombre:"Panna Cotta de Coco Light",desc:"Panna cotta cremosa con leche de coco y frutos rojos.",cal:140,prot:4,fibra:1,grasa:6,tiempo:20,dif:"Media",ing:["1 taza leche coco light","1 taza leche desnatada","2 cditas gelatina","3 cdas agua fría","2 cdas eritritol","1 cdita vainilla","Frutos rojos"],pasos:["Hidrata gelatina 5 min.","Calienta leches con eritritol y vainilla.","Disuelve gelatina.","Vierte en moldes. Refrigera 4 horas.","Desmolda con frutos rojos."]},
+  {id:36,tipo:"postre",emoji:"🍋",nombre:"Cheesecake de Limón Sin Horno",desc:"Cheesecake ligero con ricotta, limón y base de avena.",cal:165,prot:9,fibra:2,grasa:6,tiempo:30,dif:"Media",ing:["1 taza ricotta light","1/2 taza yogur griego","Ralladura y jugo 2 limones","3 cdas miel","1 cdita gelatina","Base: avena + miel + aceite coco"],pasos:["Procesa avena, miel y aceite para base.","Hidrata y disuelve gelatina.","Bate ricotta con yogur, limón, miel y gelatina.","Vierte sobre base. Refrigera 3 horas.","Decora con ralladura de limón."]},
+  {id:37,tipo:"postre",emoji:"🫐",nombre:"Parfait de Arándanos y Avena",desc:"Parfait en capas con avena crujiente y yogur griego.",cal:195,prot:12,fibra:5,grasa:4,tiempo:10,dif:"Fácil",ing:["1/2 taza yogur griego","1/4 taza granola casera","1/2 taza arándanos","1 cda miel","1 cdita vainilla","Menta","Semillas chía"],pasos:["Mezcla yogur con vainilla y miel.","Capa de yogur en vaso.","Agrega granola y arándanos.","Repite capas.","Termina con chía y menta."]},
+  {id:38,tipo:"postre",emoji:"🍊",nombre:"Gelatina de Naranja con Mango",desc:"Gelatina natural de naranja con trozos de mango. Sin azúcar.",cal:80,prot:4,fibra:2,grasa:0,tiempo:15,dif:"Fácil",ing:["2 tazas jugo naranja natural","1/2 taza mango en cubos","2 cditas gelatina","4 cdas agua fría","Stevia al gusto","Menta"],pasos:["Hidrata gelatina 5 min.","Calienta 1/2 taza jugo y disuelve gelatina.","Mezcla con el resto del jugo.","Coloca mango en moldes.","Vierte gelatina. Refrigera 2 horas."]},
+  {id:39,tipo:"postre",emoji:"🍪",nombre:"Cookies de Avena y Plátano",desc:"Galletas de 2 ingredientes sin harina ni azúcar añadida.",cal:115,prot:3,fibra:4,grasa:2,tiempo:20,dif:"Fácil",ing:["2 bananas maduras","1 taza avena en hojuelas","Opcional: chips chocolate oscuro","Opcional: pasas","Opcional: canela"],pasos:["Precalienta 180°C.","Aplasta bananas hasta puré.","Mezcla con avena y opcionales.","Forma bolitas y aplana en papel manteca.","Hornea 12-15 min hasta dorar."]},
+  {id:40,tipo:"postre",emoji:"🍮",nombre:"Flan de Coco Sin Azúcar",desc:"Flan suave con leche de coco y endulzante natural.",cal:130,prot:6,fibra:0,grasa:5,tiempo:50,dif:"Media",ing:["1 taza leche coco light","1/2 taza leche evaporada descremada","3 huevos","4 cdas eritritol","1 cdita vainilla","2 cdas eritritol para caramelo"],pasos:["Haz caramelo light con eritritol y agua.","Licúa leches, huevos, eritritol y vainilla.","Vierte sobre caramelo.","Baño maría a 170°C 40 min.","Refrigera 4 horas antes de desmoldar."]},
+  {id:41,tipo:"postre",emoji:"🥭",nombre:"Sorbete de Mango y Jengibre",desc:"Sorbete cremoso natural sin lácteos con toque de jengibre.",cal:95,prot:1,fibra:2,grasa:0,tiempo:10,dif:"Fácil",ing:["2 tazas mango maduro congelado","1 cdita jengibre rallado","Jugo 1 lima","2 cdas miel","1/4 taza agua"],pasos:["Congela el mango 4+ horas.","Procesa hasta granulado.","Agrega jengibre, lima y miel.","Sigue procesando.","Sirve inmediatamente o congela 30 min."]},
+  {id:42,tipo:"postre",emoji:"🍰",nombre:"Bizcocho de Zanahoria y Avena",desc:"Bizcocho húmedo con zanahoria rallada, avena y especias.",cal:170,prot:5,fibra:3,grasa:5,tiempo:45,dif:"Media",ing:["1 taza harina avena","1/2 taza zanahoria rallada","2 huevos","1/4 taza yogur griego","3 cdas miel","1 cdita canela","1/2 cdita jengibre","Polvo hornear","Aceite coco"],pasos:["Precalienta 175°C.","Bate huevos con miel, yogur y aceite.","Agrega zanahoria y especias.","Incorpora harina de avena y polvo.","Hornea 30-35 min."]},
+  {id:43,tipo:"postre",emoji:"🍇",nombre:"Uvas Heladas Cubiertas de Yogur",desc:"Snack-postre de uvas congeladas con yogur y granola.",cal:85,prot:5,fibra:1,grasa:1,tiempo:15,dif:"Fácil",ing:["2 tazas uvas rojas","1/2 taza yogur griego 0%","2 cdas granola sin azúcar","1 cda miel","1 cdita vainilla","Palillos"],pasos:["Lava y seca muy bien las uvas.","Mezcla yogur con vainilla y miel.","Pincha cada uva con palillo.","Sumerge en yogur y pasa por granola.","Congela mínimo 2 horas."]},
+  {id:44,tipo:"postre",emoji:"🥜",nombre:"Brownie de Frijoles Negros",desc:"Brownie húmedo y chocolatoso sin harina, con frijoles negros.",cal:155,prot:6,fibra:5,grasa:5,tiempo:35,dif:"Media",ing:["1 taza frijoles negros cocidos","3 cdas cacao puro","3 cdas miel","2 huevos","1 cdita vainilla","1/2 cdita polvo hornear","Pizca sal"],pasos:["Precalienta 175°C.","Licúa frijoles hasta puré.","Mezcla con cacao, miel, huevos y vainilla.","Vierte en molde engrasado.","Hornea 20-25 min. Debe quedar húmedo."]},
+  {id:45,tipo:"postre",emoji:"🍑",nombre:"Duraznos Asados con Ricotta",desc:"Duraznos caramelizados con ricotta ligera, miel y almendras.",cal:145,prot:7,fibra:2,grasa:5,tiempo:20,dif:"Fácil",ing:["2 duraznos maduros","1/2 taza ricotta light","2 cdas miel","1/4 cdita canela","2 cdas almendras laminadas","Vainilla","Tomillo o menta"],pasos:["Precalienta 200°C.","Corta duraznos por mitad.","Unta con miel y canela.","Hornea 15 min hasta caramelizar.","Sirve con ricotta y almendras tostadas."]},
+  {id:46,tipo:"postre",emoji:"🌿",nombre:"Pudín de Chía y Cacao",desc:"Pudín cremoso de semillas de chía con leche de almendra.",cal:160,prot:6,fibra:10,grasa:8,tiempo:10,dif:"Fácil",ing:["3 cdas semillas chía","1 taza leche almendra sin azúcar","1 cda cacao puro","1 cda miel","1/2 cdita vainilla","Frutos rojos","Coco rallado"],pasos:["Mezcla chía con leche, cacao y vainilla.","Endulza con miel.","Mezcla bien sin grumos.","Refrigera 4+ horas.","Sirve con frutos rojos y coco."]},
+  {id:47,tipo:"postre",emoji:"🎃",nombre:"Puré de Calabaza con Especias",desc:"Mousse suave de calabaza con especias otoñales.",cal:95,prot:3,fibra:4,grasa:2,tiempo:40,dif:"Fácil",ing:["2 tazas calabaza horneada","1/3 taza yogur griego","2 cdas miel","1 cdita canela","1/4 cdita jengibre","Clavo molido","Nuez moscada","Semillas calabaza"],pasos:["Hornea calabaza hasta suave.","Procesa hasta puré.","Mezcla con yogur, miel y especias.","Ajusta dulzor.","Sirve en copas con semillas tostadas."]},
+  {id:48,tipo:"postre",emoji:"🍦",nombre:"Helado de Yogur y Frambuesas",desc:"Helado de yogur griego con swirl de frambuesas. Sin azúcar.",cal:110,prot:9,fibra:3,grasa:1,tiempo:15,dif:"Fácil",ing:["2 tazas yogur griego 0%","1 taza frambuesas","3 cdas miel","1 cdita vainilla","Pizca de sal","Menta"],pasos:["Aplasta frambuesas con tenedor.","Mezcla yogur con miel, vainilla y sal.","En molde, alterna capas de yogur y frambuesas.","Haz swirls con palillo.","Congela 4 horas. Saca 5 min antes de servir."]},
+  {id:49,tipo:"postre",emoji:"🌰",nombre:"Mousse de Cacao y Aguacate",desc:"Mousse cremoso con aguacate y cacao. Grasas saludables.",cal:175,prot:4,fibra:7,grasa:13,tiempo:10,dif:"Fácil",ing:["1 aguacate maduro grande","3 cdas cacao puro","3 cdas miel","1 cdita vainilla","Pizca de sal","Leche almendra","Fresas para decorar"],pasos:["Asegúrate que el aguacate sea muy maduro.","Procesa hasta suave y sin grumos.","Agrega cacao, miel, vainilla y sal.","Añade leche para consistencia deseada.","Refrigera 30 min. Sirve con fresas."]},
+  {id:50,tipo:"postre",emoji:"🍂",nombre:"Muffins de Avena y Arándanos",desc:"Muffins húmedos sin azúcar refinada, perfectos para merienda.",cal:160,prot:5,fibra:4,grasa:5,tiempo:30,dif:"Fácil",ing:["1.5 tazas avena","2 bananas maduras","1/2 taza arándanos","2 huevos","1/4 taza miel","Aceite coco","Polvo hornear","Canela","Vainilla","Sal"],pasos:["Precalienta 180°C.","Procesa avena hasta harina.","Aplasta bananas y mezcla con huevos y miel.","Incorpora harina, polvo y canela.","Agrega arándanos. Hornea 20-22 min."]},
+  {id:51,tipo:"postre",emoji:"🥝",nombre:"Carpaccio de Kiwi y Menta",desc:"Postre elegante y refrescante de kiwi con miel y menta.",cal:75,prot:2,fibra:3,grasa:0,tiempo:10,dif:"Fácil",ing:["3 kiwis maduros","1 cda miel","Menta fresca","Jugo 1/2 limón","1 cda pistachos","Semillas granada"],pasos:["Pela y corta kiwis en láminas muy finas.","Dispón en plato elegante.","Mezcla miel con limón.","Vierte sobre el kiwi.","Decora con menta y pistachos."]},
+  {id:52,tipo:"postre",emoji:"🎂",nombre:"Tarta de Queso con Fresas",desc:"Tarta de queso light con base de avena y fresas frescas.",cal:180,prot:11,fibra:2,grasa:6,tiempo:30,dif:"Media",ing:["1 taza ricotta light","1/2 taza queso crema light","1/2 taza yogur griego","Eritritol","Vainilla","Ralladura limón","Base: avena+aceite+miel","1 taza fresas"],pasos:["Procesa avena, aceite y miel para base.","Bate ricotta, crema, yogur, eritritol y vainilla.","Vierte sobre la base.","Refrigera 4 horas.","Decora con fresas antes de servir."]},
+  {id:53,tipo:"postre",emoji:"🍬",nombre:"Paletas de Sandía y Menta",desc:"Paletas refrescantes de sandía con menta. Solo 3 ingredientes.",cal:55,prot:1,fibra:1,grasa:0,tiempo:15,dif:"Fácil",ing:["4 tazas sandía sin semillas","1/4 taza menta fresca","Jugo 1 limón","Pizca de sal","Palitos helado"],pasos:["Licúa sandía, menta y limón.","Agrega pizca de sal.","Prueba y endulza con stevia si deseas.","Vierte en moldes. Inserta palitos.","Congela al menos 4 horas."]},
+  {id:54,tipo:"postre",emoji:"🧁",nombre:"Cupcakes de Calabacín y Cacao",desc:"Cupcakes húmedos con calabacín rallado y cacao puro.",cal:150,prot:5,fibra:4,grasa:5,tiempo:35,dif:"Media",ing:["1 taza calabacín rallado","1.5 tazas harina avena","1/4 taza cacao puro","2 huevos","1/4 taza miel","Aceite coco","Vainilla","Bicarbonato","Leche vegetal"],pasos:["Precalienta 180°C.","Mezcla secos.","Bate huevos con miel, aceite y leche.","Combina y agrega calabacín.","Hornea 20-22 min."]},
+  {id:55,tipo:"postre",emoji:"🫚",nombre:"Natilla de Maíz Light",desc:"Natilla peruana ligera con leche evaporada y endulzante.",cal:140,prot:5,fibra:1,grasa:3,tiempo:25,dif:"Media",ing:["3 tazas leche evaporada descremada","1/2 taza harina maíz morado","Eritritol","2 cditas canela","Clavos de olor","Poca chancaca","Grajeas de colores"],pasos:["Disuelve harina en 1 taza leche fría.","Hierve resto de leche con chancaca y canela.","Cuela y agrega mezcla de harina.","Cocina mezclando 15-20 min hasta espesar.","Vierte en moldes, decora y deja enfriar."]},
+  {id:56,tipo:"postre",emoji:"🍡",nombre:"Bolas de Coco y Dátiles",desc:"Bolitas energéticas con coco, dátiles y almendra. Sin horno.",cal:100,prot:2,fibra:3,grasa:5,tiempo:15,dif:"Fácil",ing:["10 dátiles sin hueso","1 taza coco rallado","1 cda mantequilla almendra","1/2 cdita vainilla","Pizca sal","Coco extra"],pasos:["Procesa dátiles hasta pasta.","Agrega coco, mantequilla, vainilla y sal.","Procesa hasta unir.","Refrigera 20 min.","Forma bolitas y rueda en coco."]},
+  {id:57,tipo:"postre",emoji:"🍵",nombre:"Arroz con Leche de Avena",desc:"Versión saludable del arroz con leche con endulzante natural.",cal:190,prot:5,fibra:3,grasa:3,tiempo:35,dif:"Fácil",ing:["1/2 taza arroz integral","2 tazas leche avena","1 taza agua","3 cdas miel","Canela","Ralladura naranja","Vainilla","Sal"],pasos:["Cocina arroz con agua y sal.","Agrega leche de avena y canela en rama.","Cocina a fuego bajo 20 min mezclando.","Agrega miel, vainilla y ralladura.","Sirve tibio o frío con canela."]},
+  {id:58,tipo:"postre",emoji:"🥞",nombre:"Tortitas de Avena y Manzana",desc:"Tortitas de avena con manzana rallada. Sin harina refinada.",cal:155,prot:6,fibra:4,grasa:4,tiempo:20,dif:"Fácil",ing:["1 taza avena molida","1 manzana rallada","2 huevos","1/4 taza yogur griego","1 cda miel","Canela","Polvo hornear","Spray aceite"],pasos:["Mezcla avena, polvo y canela.","Bate huevos con yogur y miel. Agrega manzana.","Combina secos con húmedos.","Cocina cucharadas en sartén 2-3 min por lado.","Sirve con miel y frutas."]},
+  {id:59,tipo:"postre",emoji:"🍧",nombre:"Granizado de Limón y Hierbabuena",desc:"Granizado refrescante con limón natural. Casi sin calorías.",cal:40,prot:0,fibra:0,grasa:0,tiempo:10,dif:"Fácil",ing:["Jugo de 4 limones","3 tazas agua","2 cdas stevia","Hierbabuena fresca","Cáscara limón"],pasos:["Licúa agua con hierbabuena. Cuela.","Agrega jugo de limón y stevia.","Vierte en bandeja plana y congela 1 hora.","Rasca con tenedor.","Sirve en copas con hierbabuena."]},
+  {id:60,tipo:"postre",emoji:"🎯",nombre:"Crema de Ricotta con Pistachos",desc:"Crema ligera de ricotta con pistachos y miel de naranja.",cal:155,prot:10,fibra:1,grasa:8,tiempo:10,dif:"Fácil",ing:["1 taza ricotta light","3 cdas pistachos sin sal","2 cdas miel naranja","Agua de azahar","Ralladura naranja","Vainilla","Frutos rojos"],pasos:["Bate ricotta hasta suavizar.","Agrega miel, vainilla y agua de azahar.","Mezcla hasta cremoso.","Sirve en copas.","Decora con pistachos, ralladura y frutos rojos."]},
+
+  // DESAYUNOS (10)
+  {id:61,tipo:"desayuno",emoji:"🥑",nombre:"Tostadas de Aguacate con Huevo Pochado",desc:"Desayuno completo con pan integral, aguacate cremoso y huevo pochado.",cal:290,prot:16,fibra:7,grasa:14,tiempo:15,dif:"Media",ing:["2 rebanadas pan integral","1/2 aguacate maduro","2 huevos","Jugo de limón","Sal de mar","Pimienta","Hojuelas chili","Cilantro o microgreens","Vinagre blanco"],pasos:["Tuesta el pan integral.","Aplasta el aguacate con limón y sal.","Hierve agua con un chorrito de vinagre. Crea remolino.","Pochea los huevos 3-4 min.","Unta aguacate en el pan, coloca el huevo y decora."]},
+  {id:62,tipo:"desayuno",emoji:"🌾",nombre:"Avena Overnight con Fresas",desc:"Avena preparada la noche anterior con fresas y semillas de chía.",cal:280,prot:12,fibra:9,grasa:6,tiempo:10,dif:"Fácil",ing:["1/2 taza avena en hojuelas","1 taza leche vegetal","2 cdas semillas chía","1 cda miel","1/2 cdita vainilla","1/2 taza fresas en rodajas","2 cdas yogur griego","Almendras fileteadas"],pasos:["Mezcla avena, leche, chía, miel y vainilla en frasco.","Refrigera toda la noche (mínimo 6 horas).","Por la mañana, añade más leche si está muy espeso.","Coloca yogur, fresas y almendras encima.","¡Listo sin cocinar!"]},
+  {id:63,tipo:"desayuno",emoji:"🧇",nombre:"Pancakes de Proteína Sin Harina",desc:"Pancakes esponjosos de avena y proteína con solo 3 ingredientes base.",cal:265,prot:18,fibra:4,grasa:7,tiempo:15,dif:"Fácil",ing:["1 banana madura","2 huevos","1/4 taza avena","1 cda proteína vainilla (opcional)","Canela","Spray aceite","Frutos del bosque para servir","1 cda miel"],pasos:["Aplasta la banana hasta puré suave.","Bate con los huevos, avena y canela.","Calienta sartén con spray a fuego medio.","Vierte porciones pequeñas. Cocina 2 min por lado.","Sirve con frutos del bosque y miel."]},
+  {id:64,tipo:"desayuno",emoji:"🥗",nombre:"Smoothie Bowl Verde Energizante",desc:"Bowl cremoso de espinacas, mango y plátano, cubierto de toppings.",cal:310,prot:9,fibra:8,grasa:6,tiempo:10,dif:"Fácil",ing:["1 taza espinacas baby","1/2 mango congelado","1/2 plátano congelado","1/4 taza leche coco","Toppings: granola, semillas, kiwi, arándanos","1 cda mantequilla almendra","1 cdita spirulina (opcional)"],pasos:["Licúa espinacas, mango, plátano y leche de coco.","Debe quedar muy espeso, añade poca leche si es necesario.","Vierte en bowl.","Coloca los toppings de forma decorativa.","Sirve inmediatamente."]},
+  {id:65,tipo:"desayuno",emoji:"🍳",nombre:"Revuelto de Claras con Espárragos",desc:"Revuelto proteico de claras con espárragos y queso light.",cal:185,prot:22,fibra:3,grasa:7,tiempo:12,dif:"Fácil",ing:["4 claras de huevo","1 huevo entero","100g espárragos en trozos","2 cdas queso fresco light","1/2 tomate cherry","Sal y pimienta","Aceite spray","Cebollín"],pasos:["Blanquea los espárragos 2 min en agua con sal.","Bate claras y huevo, sazona.","Sofríe espárragos en sartén con spray.","Agrega los huevos y cocina moviendo suave.","Incorpora queso y sirve con cebollín."]},
+  {id:66,tipo:"desayuno",emoji:"🫐",nombre:"Parfait de Yogur con Granola Casera",desc:"Desayuno en capas con yogur griego, granola de avena y frutos del bosque.",cal:295,prot:15,fibra:6,grasa:8,tiempo:20,dif:"Fácil",ing:["1 taza yogur griego natural","1/4 taza granola de avena casera","1/2 taza mix frutos del bosque","1 cda miel de abeja","Semillas calabaza","Semillas girasol","Canela","Extracto vainilla"],pasos:["Prepara granola: mezcla avena, miel, semillas y hornea 180°C 15 min.","Mezcla yogur con vainilla y pizca canela.","En copa alta, coloca capa de yogur.","Agrega granola y frutos del bosque.","Repite capas. Termina con miel."]},
+  {id:67,tipo:"desayuno",emoji:"🌮",nombre:"Wrap Integral de Huevo y Vegetales",desc:"Wrap completo con tortilla integral, huevo, aguacate y vegetales frescos.",cal:320,prot:18,fibra:7,grasa:12,tiempo:15,dif:"Fácil",ing:["1 tortilla integral grande","2 huevos","1/4 aguacate","Espinacas frescas","1/2 tomate","1/4 cebolla morada","Salsa de yogur","Sal y pimienta","Spray aceite"],pasos:["Calienta la tortilla.","Cocina los huevos revueltos suaves.","Prepara salsa de yogur con ajo y limón.","Calienta la tortilla y unta salsa.","Rellena con huevos, aguacate, vegetales y enrolla."]},
+  {id:68,tipo:"desayuno",emoji:"🍇",nombre:"Bol de Fruta con Semillas",desc:"Desayuno fresco y colorido con frutas de temporada y semillas nutritivas.",cal:195,prot:7,fibra:8,grasa:7,tiempo:10,dif:"Fácil",ing:["1 taza mix frutas de temporada","2 cdas semillas mix (chía, lino, cáñamo)","1/2 taza yogur griego","1 cda miel","Ralladura naranja","Hojas menta","Canela","Almendras"],pasos:["Lava y corta todas las frutas en trozos uniformes.","Coloca en bol bonito.","Sirve el yogur al lado o encima.","Espolvorea semillas, almendras y canela.","Termina con miel y ralladura de naranja."]},
+  {id:69,tipo:"desayuno",emoji:"🧆",nombre:"Porridge de Quinoa con Canela",desc:"Porridge caliente de quinoa con leche de almendra y frutos secos.",cal:310,prot:11,fibra:6,grasa:9,tiempo:20,dif:"Fácil",ing:["1/2 taza quinoa","1.5 tazas leche almendra","1 cda miel","1 cdita canela","1/4 cdita vainilla","Pizca sal","Nueces picadas","Manzana rallada","Dátiles picados"],pasos:["Enjuaga la quinoa.","Cocina en leche de almendra con sal 15 min.","Agrega miel, canela y vainilla.","Cocina 3 min más hasta cremoso.","Sirve con nueces, manzana y dátiles."]},
+  {id:70,tipo:"desayuno",emoji:"🍵",nombre:"Tazón de Matcha con Frutas",desc:"Desayuno antioxidante con matcha, leche de coco y frutas tropicales.",cal:245,prot:8,fibra:5,grasa:8,tiempo:10,dif:"Fácil",ing:["1 cdita matcha ceremonial","1 taza leche coco light","1/2 taza yogur griego","1 cda miel","1/2 kiwi","Mango en cubos","Coco rallado","Semillas hemp","Granola ligera"],pasos:["Disuelve matcha en 2 cdas agua caliente (no hirviendo).","Agrega leche de coco y miel al matcha.","Mezcla con yogur en bol.","Coloca frutas y toppings encima.","Sirve frío y consume enseguida."]},
+
+  // SNACKS (10)
+  {id:71,tipo:"snack",emoji:"🥕",nombre:"Hummus Casero con Crudités",desc:"Hummus cremoso de garbanzos con palitos de verduras frescas.",cal:180,prot:8,fibra:7,grasa:8,tiempo:15,dif:"Fácil",ing:["1 taza garbanzos cocidos","2 cdas tahini","Jugo de 1 limón","1 diente ajo","2 cdas aceite oliva","Sal, comino","Pimentón para decorar","Zanahorias, pepino, apio, pimiento"],pasos:["Licúa garbanzos con tahini, limón, ajo y aceite.","Añade agua fría de a poco hasta textura deseada.","Sazona con sal y comino.","Sirve en bol con pimentón y aceite encima.","Acompaña con verduras crudas cortadas."]},
+  {id:72,tipo:"snack",emoji:"🍎",nombre:"Manzana con Mantequilla de Maní",desc:"Snack clásico antihambre: manzana con mantequilla de maní natural.",cal:195,prot:5,fibra:5,grasa:8,tiempo:5,dif:"Fácil",ing:["1 manzana mediana","2 cdas mantequilla maní natural (sin azúcar)","Pizca canela","Semillas chía (opcional)","Granola (opcional)"],pasos:["Lava y corta la manzana en gajos.","Coloca la mantequilla de maní en un bol pequeño.","Espolvorea canela sobre la mantequilla.","Moja los gajos de manzana en la mantequilla.","Opcionalmente, añade chía o granola."]},
+  {id:73,tipo:"snack",emoji:"🥚",nombre:"Huevos Duros Condimentados",desc:"Huevos duros con pimentón, ajo y hierbas. Proteína perfecta.",cal:140,prot:12,fibra:0,grasa:9,tiempo:15,dif:"Fácil",ing:["2 huevos duros","Pimentón ahumado","Ajo en polvo","Orégano seco","Sal marina","Pimienta","Perejil seco","Aceite de oliva en spray"],pasos:["Hierve los huevos 10-12 min en agua con sal.","Enfría en agua helada 5 min.","Pela y corta por la mitad.","Espolvorea con todas las especias.","Sirve con un toque de aceite."]},
+  {id:74,tipo:"snack",emoji:"🧀",nombre:"Requesón con Fresas y Miel",desc:"Requesón o cottage cheese cremoso con fresas y un toque de miel.",cal:155,prot:14,fibra:2,grasa:4,tiempo:5,dif:"Fácil",ing:["1/2 taza requesón o cottage cheese","1/2 taza fresas frescas","1 cda miel","Canela al gusto","Menta fresca","Semillas girasol (opcional)"],pasos:["Coloca el requesón en un bol.","Lava y corta las fresas en rodajas.","Coloca las fresas encima del requesón.","Vierte la miel en hilo.","Espolvorea canela y agrega menta."]},
+  {id:75,tipo:"snack",emoji:"🫘",nombre:"Edamame al Vapor con Sal y Limón",desc:"Edamame fresco al vapor, snack japonés rico en proteína.",cal:120,prot:11,fibra:5,grasa:5,tiempo:10,dif:"Fácil",ing:["1.5 tazas edamame con vaina","Sal de mar gruesa","Jugo de 1/2 limón","1 cdita aceite sésamo","Hojuelas chili rojo","Semillas sésamo"],pasos:["Cocina edamame al vapor 5-6 min.","Escurre y coloca en bol.","Agrega sal gruesa, limón y aceite de sésamo.","Mezcla bien para que se impregne.","Espolvorea chili y sésamo. Sirve caliente."]},
+  {id:76,tipo:"snack",emoji:"🥒",nombre:"Pepinos Rellenos de Queso Herbal",desc:"Rodajas de pepino rellenas con queso fresco y hierbas frescas.",cal:90,prot:6,fibra:1,grasa:4,tiempo:10,dif:"Fácil",ing:["1 pepino grande","1/2 taza queso crema light","1 cda cebollín picado","1 cda eneldo fresco","Ajo en polvo","Sal y pimienta","Pimentón para decorar","Tomates cherry para decorar"],pasos:["Corta el pepino en rodajas gruesas.","Mezcla queso crema con cebollín, eneldo, ajo, sal y pimienta.","Rellena cada rodaja con la mezcla de queso.","Decora con pimentón y una tira de tomate cherry.","Sirve inmediatamente o refrigera hasta 2 horas."]},
+  {id:77,tipo:"snack",emoji:"🍇",nombre:"Mix de Frutos Secos y Semillas",desc:"Mix energético controlado de nueces, almendras y semillas antioxidantes.",cal:210,prot:6,fibra:3,grasa:16,tiempo:5,dif:"Fácil",ing:["8 almendras naturales","6 nueces mitades","1 cda semillas calabaza","1 cda semillas girasol","1/4 taza arándanos secos sin azúcar","5 chips coco sin azúcar","Pizca canela"],pasos:["Mide todos los ingredientes con precisión.","Mezcla en un bol o guarda en bolsita.","El control de porciones es clave en este snack.","Consume lentamente masticando bien.","Ideal para llevar durante el día."]},
+  {id:78,tipo:"snack",emoji:"🧄",nombre:"Chips de Kale al Horno",desc:"Chips crujientes de kale con especias, baja en calorías.",cal:65,prot:4,fibra:2,grasa:3,tiempo:20,dif:"Fácil",ing:["2 tazas kale en hojas","1 cdita aceite oliva","Sal marina","Ajo en polvo","Levadura nutricional (opcional)","Pimentón"],pasos:["Precalienta 150°C.","Lava y seca muy bien el kale.","Retira tallos duros, trocea hojas.","Masajea con aceite, sal y especias.","Hornea 15-20 min hasta crujiente. Vigila que no se queme."]},
+  {id:79,tipo:"snack",emoji:"🫐",nombre:"Palitos de Apio con Mantequilla de Almendra",desc:"Snack clásico y saciante de apio crujiente con mantequilla de almendra.",cal:130,prot:4,fibra:3,grasa:9,tiempo:5,dif:"Fácil",ing:["3 tallos de apio fresco","2 cdas mantequilla de almendra natural","Pasas sin semilla","Canela","Semillas hemp (opcional)"],pasos:["Lava y seca bien los tallos de apio.","Corta en bastones del mismo tamaño.","Rellena el canal del apio con mantequilla.","Coloca pasas encima de la mantequilla.","Espolvorea canela y semillas hemp."]},
+  {id:80,tipo:"snack",emoji:"🍓",nombre:"Brochetas de Frutas con Yogur Dip",desc:"Brochetas coloridas de frutas frescas con dip de yogur griego.",cal:140,prot:7,fibra:4,grasa:2,tiempo:15,dif:"Fácil",ing:["1 taza frutas variadas (fresa, kiwi, mango, uva)","1/2 taza yogur griego","1 cda miel","1/2 cdita vainilla","Ralladura de limón","Hojas de menta","Palitos de brocheta"],pasos:["Lava y corta las frutas en trozos uniformes.","Ensarta las frutas en los palitos alternando colores.","Mezcla yogur con miel, vainilla y ralladura.","Decora el dip con menta.","Sirve las brochetas junto al dip."]},
+
+  // BEBIDAS DETOX (10)
+  {id:81,tipo:"bebida",emoji:"🍋",nombre:"Agua Detox Limón y Pepino",desc:"Agua infusionada refrescante y depurativa. Zero calorías.",cal:10,prot:0,fibra:0,grasa:0,tiempo:5,dif:"Fácil",ing:["1 litro agua fría","1/2 limón en rodajas","1/4 pepino en rodajas","5 hojas menta fresca","1 trocito jengibre","Hielo al gusto"],pasos:["Lava bien el limón y el pepino.","Corta en rodajas finas.","Coloca todos los ingredientes en jarra.","Refrigera al menos 1 hora para que infusione.","Sirve con hielo y bebe durante el día."]},
+  {id:82,tipo:"bebida",emoji:"🥬",nombre:"Green Smoothie Espinacas y Piña",desc:"Batido verde nutritivo con espinacas, piña y jengibre fresco.",cal:145,prot:4,fibra:5,grasa:2,tiempo:5,dif:"Fácil",ing:["2 tazas espinacas baby","1 taza piña en trozos","1/2 plátano","Jengibre fresco","Jugo 1/2 limón","1 taza agua de coco","1 cdita spirulina (opcional)","Hielo"],pasos:["Agrega todos los ingredientes a la licuadora.","Licúa comenzando en velocidad baja.","Sube a máxima velocidad 1 min.","Prueba y ajusta limón o jengibre.","Sirve inmediatamente para máximos nutrientes."]},
+  {id:83,tipo:"bebida",emoji:"🫚",nombre:"Golden Milk (Leche Dorada)",desc:"Bebida anti-inflamatoria con cúrcuma, jengibre y leche vegetal.",cal:85,prot:3,fibra:1,grasa:3,tiempo:10,dif:"Fácil",ing:["1 taza leche almendra sin azúcar","1 cdita cúrcuma","1/2 cdita jengibre","1/4 cdita canela","Pizca pimienta negra","1 cdita aceite coco","1 cda miel (opcional)","Cardamomo"],pasos:["Calienta la leche sin hervir.","Agrega cúrcuma, jengibre, canela y pimienta.","Incorpora aceite de coco.","Mezcla con batidor de mano hasta espumar.","Endulza con miel y sirve caliente."]},
+  {id:84,tipo:"bebida",emoji:"🍵",nombre:"Té Verde Matcha Latte",desc:"Latte de matcha caliente o frío, antioxidante y energizante.",cal:70,prot:4,fibra:0,grasa:2,tiempo:5,dif:"Fácil",ing:["1 cdita matcha ceremonial","60ml agua caliente (75°C)","180ml leche avena sin azúcar","1 cdita miel","Vainilla al gusto","Hielo para versión fría"],pasos:["Disuelve el matcha en agua caliente con batidor tipo chasen.","Calienta la leche de avena y espúmala.","Vierte el matcha en la taza.","Agrega la leche espumada encima.","Para versión fría, sirve sobre hielo."]},
+  {id:85,tipo:"bebida",emoji:"🌸",nombre:"Agua de Jamaica con Jengibre",desc:"Infusión fría de flor de jamaica con jengibre. Rica en antioxidantes.",cal:25,prot:0,fibra:0,grasa:0,tiempo:15,dif:"Fácil",ing:["1/4 taza flor de jamaica seca","1 trozo jengibre","1 litro agua","2 cdas miel o stevia","Jugo de 1 naranja","Hielo","Rodajas naranja para decorar"],pasos:["Hierve 2 tazas agua con jamaica y jengibre 5 min.","Deja reposar 10 min fuera del fuego.","Cuela y agrega el resto del agua fría.","Endulza y agrega jugo de naranja.","Sirve sobre hielo con rodajas de naranja."]},
+  {id:86,tipo:"bebida",emoji:"🫐",nombre:"Smoothie Morado Antioxidante",desc:"Batido de frutos del bosque, remolacha y jengibre. Superpoderes.",cal:165,prot:5,fibra:7,grasa:2,tiempo:5,dif:"Fácil",ing:["1/2 taza arándanos congelados","1/2 taza moras","1/4 remolacha cocida","1/2 plátano","1 taza leche almendra","1 cdita jengibre","1 cda miel","Semillas lino"],pasos:["Licúa todos los ingredientes.","Empieza en velocidad baja.","Sube a máxima 1 min hasta suave.","Prueba y ajusta dulzor.","Sirve inmediatamente con semillas de lino."]},
+  {id:87,tipo:"bebida",emoji:"🍍",nombre:"Agua de Piña y Menta Detox",desc:"Agua infusionada tropical con piña, menta y cúrcuma.",cal:30,prot:0,fibra:1,grasa:0,tiempo:5,dif:"Fácil",ing:["1/2 taza piña en trozos","8 hojas menta fresca","1 cdita cúrcuma","Jugo de 1 limón","1 litro agua fría","Stevia opcional","Hielo"],pasos:["Coloca piña, menta y cúrcuma en una jarra.","Agrega el jugo de limón.","Llena con agua fría.","Revuelve bien y refrigera 1 hora.","Sirve con hielo. Consume en el día."]},
+  {id:88,tipo:"bebida",emoji:"🥕",nombre:"Jugo Naranja, Zanahoria y Jengibre",desc:"Jugo energizante con betacarotenos, vitamina C y jengibre.",cal:95,prot:2,fibra:3,grasa:0,tiempo:8,dif:"Fácil",ing:["3 zanahorias","2 naranjas","1 trozo jengibre","Jugo 1/2 limón","1 cdita cúrcuma","Hielo","Pizca sal"],pasos:["Extrae el jugo de zanahorias en extractor o licúa y cuela.","Exprime las naranjas.","Ralla el jengibre y extrae el jugo.","Mezcla todo con cúrcuma y limón.","Sirve sobre hielo con pizca de sal (mejora absorción)."]},
+  {id:89,tipo:"bebida",emoji:"🌿",nombre:"Kéfir de Coco con Frutas",desc:"Bebida probiótica con kéfir de coco y frutas tropicales.",cal:130,prot:3,fibra:2,grasa:5,tiempo:5,dif:"Fácil",ing:["1 taza kéfir de coco (o yogur bebible)","1/2 mango","1/4 piña","Jugo 1 limón","1 cda miel","1 cdita vainilla","Hielo","Cúrcuma al gusto"],pasos:["Licúa el kéfir con las frutas.","Agrega limón, miel y vainilla.","Ajusta consistencia con agua si es muy espeso.","Prueba y agrega cúrcuma si deseas.","Sirve sobre hielo. Beneficioso para la microbiota."]},
+  {id:90,tipo:"bebida",emoji:"🍃",nombre:"Té Helado de Hierbas y Limón",desc:"Té helado casero con hierbas frescas y limón. Cero calorías.",cal:15,prot:0,fibra:0,grasa:0,tiempo:15,dif:"Fácil",ing:["2 bolsitas té verde o té blanco","1 rama romero fresco","8 hojas albahaca","Jugo de 2 limones","Stevia al gusto","1 litro agua","Hielo","Rodajas limón para decorar"],pasos:["Prepara el té con agua caliente 3-5 min. No sobre-infusiones.","Agrega romero y albahaca al té caliente.","Deja enfriar a temperatura ambiente.","Cuela, agrega limón y stevia.","Sirve sobre abundante hielo con rodajas de limón."]}
+];
+
+// ========== STATE ==========
+let favorites = JSON.parse(localStorage.getItem('nutrislim_favs') || '[]');
+let weekPlan = JSON.parse(localStorage.getItem('nutrislim_plan') || 'null');
+let shopItems = JSON.parse(localStorage.getItem('nutrislim_shop') || '[]');
+let shopFromPlan = JSON.parse(localStorage.getItem('nutrislim_shopplan') || 'null');
+let currentFilter = 'todos';
+let currentRecipeId = null;
+let portions = 1;
+
+// ========== NAVIGATION ==========
+function switchPage(p) {
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('tab-'+p).classList.add('active');
+  document.querySelectorAll('.mobile-tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('mtab-'+p).classList.add('active');
+  if(p==='favoritos') renderFavoritos();
+  if(p==='plan') renderPlan();
+  if(p==='compras') renderShop();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ========== RENDER CARDS ==========
+function renderCards(list, containerId) {
+  const el = document.getElementById(containerId);
+  if(!list.length){el.innerHTML='';return;}
+  el.innerHTML = list.map(r=>`
+    <div class="rcard ${favorites.includes(r.id)?'fav-card':''}" id="card-${r.id}">
+      <div class="rcard-top ${r.tipo}-bg">
+        ${r.emoji}
+        <button class="fav-btn" onclick="toggleFav(event,${r.id})" title="${favorites.includes(r.id)?'Quitar de favoritos':'Añadir a favoritos'}">${favorites.includes(r.id)?'⭐':'☆'}</button>
+        <span class="type-tag tag-${r.tipo}">${{plato:'Plato',postre:'Postre',desayuno:'Desayuno',snack:'Snack',bebida:'Bebida'}[r.tipo]}</span>
+      </div>
+      <div class="rcard-body" onclick="openRecipe(${r.id})">
+        <div class="rcard-name">${r.nombre}</div>
+        <div class="rcard-desc">${r.desc}</div>
+        <div class="macros-grid">
+          <div class="mc cal"><span class="mc-v">${r.cal}</span><span class="mc-l">kcal</span></div>
+          <div class="mc prot"><span class="mc-v">${r.prot}g</span><span class="mc-l">Proteína</span></div>
+          <div class="mc fibra"><span class="mc-v">${r.fibra}g</span><span class="mc-l">Fibra</span></div>
+          <div class="mc grasa"><span class="mc-v">${r.grasa}g</span><span class="mc-l">Grasa</span></div>
+        </div>
+        <div class="rcard-foot">
+          <span class="rcard-time">⏱ ${r.tiempo} min</span>
+          <span class="${r.dif==='Fácil'?'diff-f':'diff-m'}">${r.dif}</span>
+          <button class="btn-sm">Ver receta</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterRecipes() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+  let all = RECETAS.filter(r=>{
+    const ms = r.nombre.toLowerCase().includes(q)||r.desc.toLowerCase().includes(q);
+    let mf=true;
+    if(currentFilter==='plato') mf=r.tipo==='plato';
+    else if(currentFilter==='postre') mf=r.tipo==='postre';
+    else if(currentFilter==='desayuno') mf=r.tipo==='desayuno';
+    else if(currentFilter==='snack') mf=r.tipo==='snack';
+    else if(currentFilter==='bebida') mf=r.tipo==='bebida';
+    else if(currentFilter==='facil') mf=r.dif==='Fácil';
+    else if(currentFilter==='lowcal') mf=r.cal<200;
+    return ms&&mf;
+  });
+  if(sort==='cal-asc') all.sort((a,b)=>a.cal-b.cal);
+  else if(sort==='cal-desc') all.sort((a,b)=>b.cal-a.cal);
+  else if(sort==='prot-desc') all.sort((a,b)=>b.prot-a.prot);
+  else if(sort==='time-asc') all.sort((a,b)=>a.tiempo-b.tiempo);
+  else if(sort==='fibra-desc') all.sort((a,b)=>b.fibra-a.fibra);
+
+  const byType = t=>all.filter(r=>r.tipo===t);
+  renderCards(byType('plato'),'gridPlatos');
+  renderCards(byType('postre'),'gridPostres');
+  renderCards(byType('desayuno'),'gridDesayunos');
+  renderCards(byType('snack'),'gridSnacks');
+  renderCards(byType('bebida'),'gridBebidas');
+
+  document.getElementById('cntPlatos').textContent=byType('plato').length;
+  document.getElementById('cntPostres').textContent=byType('postre').length;
+  document.getElementById('cntDesayunos').textContent=byType('desayuno').length;
+  document.getElementById('cntSnacks').textContent=byType('snack').length;
+  document.getElementById('cntBebidas').textContent=byType('bebida').length;
+
+  const empty=all.length===0;
+  document.getElementById('emptyMsg').style.display=empty?'block':'none';
+}
+
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filterRecipes();
+}
+function resetFilters(){
+  currentFilter='todos';
+  document.getElementById('searchInput').value='';
+  document.getElementById('sortSelect').value='';
+  document.querySelectorAll('.pill').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.pill')[0].classList.add('on');
+  filterRecipes();
+}
+
+// ========== STATS ==========
+function renderStats(){
+  const total=RECETAS.length;
+  const favCnt=favorites.length;
+  const avgCal=Math.round(RECETAS.reduce((s,r)=>s+r.cal,0)/total);
+  const avgProt=Math.round(RECETAS.reduce((s,r)=>s+r.prot,0)/total);
+  document.getElementById('statsRow').innerHTML=`
+    <div class="stat-card"><span class="stat-val">${total}</span><span class="stat-lbl">Recetas totales</span></div>
+    <div class="stat-card"><span class="stat-val">30</span><span class="stat-lbl">Platos principales</span></div>
+    <div class="stat-card"><span class="stat-val">30</span><span class="stat-lbl">Postres saludables</span></div>
+    <div class="stat-card"><span class="stat-val">10</span><span class="stat-lbl">Desayunos</span></div>
+    <div class="stat-card"><span class="stat-val">10</span><span class="stat-lbl">Snacks</span></div>
+    <div class="stat-card"><span class="stat-val">10</span><span class="stat-lbl">Bebidas detox</span></div>
+    <div class="stat-card"><span class="stat-val">${avgCal}</span><span class="stat-lbl">Kcal promedio</span></div>
+    <div class="stat-card"><span class="stat-val">${avgProt}g</span><span class="stat-lbl">Proteína prom.</span></div>
+    <div class="stat-card"><span class="stat-val">${favCnt}</span><span class="stat-lbl">Mis favoritos ⭐</span></div>
+  `;
+}
+
+// ========== MODAL RECETA ==========
+function openRecipe(id){
+  const r=RECETAS.find(x=>x.id===id);
+  currentRecipeId=id;
+  portions=1;
+  document.getElementById('mTitle').textContent=r.nombre;
+  const tipos={plato:'🥘 Plato Principal',postre:'🍓 Postre Saludable',desayuno:'☀️ Desayuno',snack:'🍎 Snack',bebida:'🥤 Bebida Detox'};
+  document.getElementById('mSub').textContent=`${tipos[r.tipo]} • ⏱ ${r.tiempo} min • ${r.dif}`;
+  renderModalBody(r,1);
+  document.getElementById('favBtn').textContent=favorites.includes(id)?'⭐ En favoritos':'☆ Favorito';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function renderModalBody(r,p){
+  const scale=(v)=>{
+    const n=parseFloat(v);
+    if(isNaN(n)) return v;
+    const scaled=n*p;
+    return Number.isInteger(scaled)?scaled:scaled.toFixed(1);
+  };
+  document.getElementById('mBody').innerHTML=`
+    <div class="modal-emoji">${r.emoji}</div>
+    <div class="portion-bar">
+      <label>🍽 Porciones:</label>
+      <div class="portion-ctrl">
+        <button class="pc-btn" onclick="changePortion(-1)">−</button>
+        <span class="pc-num" id="portionNum">${p}</span>
+        <button class="pc-btn" onclick="changePortion(1)">+</button>
+      </div>
+      <span style="font-size:12px;color:var(--gris);margin-left:auto">${r.cal*p} kcal total</span>
+    </div>
+    <div class="modal-macros">
+      <div class="mm cal"><span class="val">${r.cal*p}</span><span class="lbl">Calorías</span></div>
+      <div class="mm prot"><span class="val">${r.prot*p}g</span><span class="lbl">Proteína</span></div>
+      <div class="mm fibra"><span class="val">${r.fibra*p}g</span><span class="lbl">Fibra</span></div>
+      <div class="mm grasa"><span class="val">${r.grasa*p}g</span><span class="lbl">Grasa</span></div>
+    </div>
+    <div class="msec">
+      <h3>📋 Ingredientes (${p} ${p===1?'porción':'porciones'})</h3>
+      <div class="ing-2col">${r.ing.map(i=>`<div class="ing-i"><div class="ing-dot"></div>${i}</div>`).join('')}</div>
+    </div>
+    <div class="msec">
+      <h3>👨‍🍳 Preparación</h3>
+      ${r.pasos.map((p,i)=>`<div class="step-i"><div class="step-n">${i+1}</div><div class="step-t">${p}</div></div>`).join('')}
+    </div>
+  `;
+}
+
+function changePortion(d){
+  const r=RECETAS.find(x=>x.id===currentRecipeId);
+  portions=Math.max(1,Math.min(10,portions+d));
+  renderModalBody(r,portions);
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeOverlay(e){
+  if(e.target===document.getElementById('overlay')) closeModal();
+}
+
+// ========== FAVORITOS ==========
+function toggleFav(e,id){
+  e.stopPropagation();
+  const idx=favorites.indexOf(id);
+  if(idx>-1) favorites.splice(idx,1);
+  else favorites.push(id);
+  localStorage.setItem('nutrislim_favs',JSON.stringify(favorites));
+  renderStats();
+  filterRecipes();
+  showNotif(idx>-1?'Eliminado de favoritos':'⭐ Añadido a favoritos');
+}
+
+function toggleFavFromModal(){
+  const id=currentRecipeId;
+  const idx=favorites.indexOf(id);
+  if(idx>-1) favorites.splice(idx,1);
+  else favorites.push(id);
+  localStorage.setItem('nutrislim_favs',JSON.stringify(favorites));
+  document.getElementById('favBtn').textContent=favorites.includes(id)?'⭐ En favoritos':'☆ Favorito';
+  renderStats();
+  filterRecipes();
+  showNotif(idx>-1?'Eliminado de favoritos':'⭐ Añadido a favoritos');
+}
+
+function renderFavoritos(){
+  const el=document.getElementById('favContent');
+  if(!favorites.length){
+    el.innerHTML=`<div class="favs-empty"><div class="big">⭐</div><p>Aún no tienes recetas favoritas.<br>Haz clic en la estrella ☆ de cualquier receta para guardarla aquí.</p></div>`;
+    return;
+  }
+  const favRec=RECETAS.filter(r=>favorites.includes(r.id));
+  const tmp=document.createElement('div');
+  tmp.className='recipe-grid';
+  el.innerHTML='';
+  el.appendChild(tmp);
+  // Inline render:
+  tmp.innerHTML=favRec.map(r=>`
+    <div class="rcard fav-card" id="favcard-${r.id}">
+      <div class="rcard-top ${r.tipo}-bg">
+        ${r.emoji}
+        <button class="fav-btn" onclick="toggleFav(event,${r.id})" title="Quitar de favoritos">⭐</button>
+        <span class="type-tag tag-${r.tipo}">${{plato:'Plato',postre:'Postre',desayuno:'Desayuno',snack:'Snack',bebida:'Bebida'}[r.tipo]}</span>
+      </div>
+      <div class="rcard-body" onclick="openRecipe(${r.id})">
+        <div class="rcard-name">${r.nombre}</div>
+        <div class="rcard-desc">${r.desc}</div>
+        <div class="macros-grid">
+          <div class="mc cal"><span class="mc-v">${r.cal}</span><span class="mc-l">kcal</span></div>
+          <div class="mc prot"><span class="mc-v">${r.prot}g</span><span class="mc-l">Proteína</span></div>
+          <div class="mc fibra"><span class="mc-v">${r.fibra}g</span><span class="mc-l">Fibra</span></div>
+          <div class="mc grasa"><span class="mc-v">${r.grasa}g</span><span class="mc-l">Grasa</span></div>
+        </div>
+        <div class="rcard-foot">
+          <span class="rcard-time">⏱ ${r.tiempo} min</span>
+          <span class="${r.dif==='Fácil'?'diff-f':'diff-m'}">${r.dif}</span>
+          <button class="btn-sm">Ver receta</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ========== PLAN SEMANAL ==========
+const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const MEALS=['desayuno','almuerzo','merienda','cena'];
+const MEAL_LABELS={desayuno:'☀️ Desayuno',almuerzo:'🍽 Almuerzo',merienda:'🍎 Merienda',cena:'🌙 Cena'};
+const MEAL_TYPES={desayuno:['desayuno'],almuerzo:['plato'],merienda:['snack','bebida'],cena:['plato','postre']};
+
+function getRandByType(types,exclude=[]){
+  const pool=RECETAS.filter(r=>types.includes(r.tipo)&&!exclude.includes(r.id));
+  if(!pool.length) return RECETAS.filter(r=>types.includes(r.tipo))[0];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function generatePlan(){
+  const plan={};
+  DIAS.forEach(dia=>{
+    plan[dia]={};
+    const usedToday=[];
+    MEALS.forEach(meal=>{
+      const r=getRandByType(MEAL_TYPES[meal],usedToday);
+      plan[dia][meal]=r.id;
+      usedToday.push(r.id);
+    });
+  });
+  weekPlan=plan;
+  localStorage.setItem('nutrislim_plan',JSON.stringify(plan));
+  renderPlan();
+  showNotif('📅 Plan semanal generado automáticamente');
+}
+
+function renderPlan(){
+  const grid=document.getElementById('planGrid');
+  if(!weekPlan){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gris)"><div style="font-size:48px">📅</div><p style="margin-top:12px">Haz clic en "Generar Plan Automático" para crear tu plan semanal personalizado.</p></div>`;
+    document.getElementById('planStats').innerHTML='';
+    return;
+  }
+  grid.innerHTML=DIAS.map(dia=>{
+    const meals=weekPlan[dia];
+    const dayTotal=MEALS.reduce((s,m)=>{
+      const r=RECETAS.find(x=>x.id===meals[m]);
+      return s+(r?r.cal:0);
+    },0);
+    return `<div class="plan-day">
+      <div class="plan-day-name">${dia}</div>
+      ${MEALS.map(m=>{
+        const r=RECETAS.find(x=>x.id===meals[m]);
+        if(!r) return '';
+        return `<div class="plan-meal" onclick="openRecipe(${r.id})">
+          <div class="plan-meal-type">${MEAL_LABELS[m]}</div>
+          <div class="plan-meal-name">${r.emoji} ${r.nombre}</div>
+          <div class="plan-meal-cal">${r.cal} kcal</div>
+        </div>`;
+      }).join('')}
+      <div class="plan-day-total"><span>${dayTotal} kcal</span><small>total del día</small></div>
+    </div>`;
+  }).join('');
+
+  // Plan weekly stats
+  const allIds=Object.values(weekPlan).flatMap(d=>Object.values(d));
+  const totalCal=allIds.reduce((s,id)=>{const r=RECETAS.find(x=>x.id===id);return s+(r?r.cal:0);},0);
+  const totalProt=allIds.reduce((s,id)=>{const r=RECETAS.find(x=>x.id===id);return s+(r?r.prot:0);},0);
+  const avgDay=Math.round(totalCal/7);
+  document.getElementById('planStats').innerHTML=`
+    <div class="stat-card"><span class="stat-val">${totalCal}</span><span class="stat-lbl">Calorías semanales</span></div>
+    <div class="stat-card"><span class="stat-val">${avgDay}</span><span class="stat-lbl">Promedio diario kcal</span></div>
+    <div class="stat-card"><span class="stat-val">${totalProt}g</span><span class="stat-lbl">Proteína semanal</span></div>
+    <div class="stat-card"><span class="stat-val">${allIds.length}</span><span class="stat-lbl">Comidas planificadas</span></div>
+  `;
+}
+
+function addToPlanFromModal(){
+  if(!weekPlan) generatePlan();
+  showNotif('📅 Receta añadida al plan semanal');
+  closeModal();
+}
+
+// ========== LISTA DE COMPRAS ==========
+const CATEGORIES={
+  'Proteínas':['pollo','pechuga','pavo','ternera','salmón','tilapia','atún','camarones','huevo','huevos','claras','tofu','requesón','ricotta','yogur','queso','cottage'],
+  'Verduras y hortalizas':['espinacas','lechuga','rúcula','brócoli','coliflor','zanahoria','tomate','pimiento','calabacín','cebolla','ajo','pepino','berenjena','espárragos','kale','apio','beterraga','remolacha'],
+  'Frutas':['limón','lima','naranja','manzana','plátano','banana','mango','fresa','fresas','arándanos','fresas','durazno','aguacate','kiwi','sandía','piña','moras','uvas'],
+  'Granos y legumbres':['arroz','quinoa','avena','lentejas','garbanzos','frijoles','edamame','maíz','pan integral','tortillas'],
+  'Lácteos':['leche','leche coco','leche almendra','leche avena','kéfir'],
+  'Condimentos y especias':['aceite','sal','pimienta','comino','cúrcuma','canela','orégano','pimentón','curry','garam masala','jengibre','nuez moscada','cúrcuma','chile'],
+  'Otros':[]
+};
+
+function categorizeIng(ing){
+  const lower=ing.toLowerCase();
+  for(const[cat,kws] of Object.entries(CATEGORIES)){
+    if(cat==='Otros') continue;
+    if(kws.some(k=>lower.includes(k))) return cat;
+  }
+  return 'Otros';
+}
+
+function sendToShop(){
+  if(!weekPlan){showNotif('⚠️ Primero genera el plan semanal');return;}
+  const allIds=[...new Set(Object.values(weekPlan).flatMap(d=>Object.values(d)))];
+  const ingMap={};
+  allIds.forEach(id=>{
+    const r=RECETAS.find(x=>x.id===id);
+    if(!r) return;
+    r.ing.forEach(ing=>{
+      const cat=categorizeIng(ing);
+      if(!ingMap[cat]) ingMap[cat]=[];
+      if(!ingMap[cat].find(i=>i.name===ing)) ingMap[cat].push({name:ing,checked:false,recipe:r.nombre});
+    });
+  });
+  shopItems=ingMap;
+  shopFromPlan=allIds.length;
+  localStorage.setItem('nutrislim_shop',JSON.stringify(shopItems));
+  localStorage.setItem('nutrislim_shopplan',JSON.stringify(shopFromPlan));
+  switchPage('compras');
+  showNotif('🛒 Lista de compras generada');
+}
+
+function renderShop(){
+  const el=document.getElementById('shopList');
+  const info=document.getElementById('shopInfo');
+  const prog=document.getElementById('shopProgress');
+
+  if(!shopItems || !Object.keys(shopItems).length){
+    el.innerHTML='';
+    info.style.display='block';
+    prog.style.display='none';
+    return;
+  }
+  info.style.display='none';
+  prog.style.display='flex';
+  updateProgress();
+
+  el.innerHTML=Object.entries(shopItems).map(([cat,items])=>{
+    if(!items.length) return '';
+    return `<div class="shop-category">
+      <div class="shop-cat-title">${getCatEmoji(cat)} ${cat} <span style="color:var(--gris2);font-weight:400">(${items.length})</span></div>
+      ${items.map((item,idx)=>`
+        <div class="shop-item ${item.checked?'checked':''}" id="si-${cat}-${idx}" onclick="toggleShopItem('${cat}',${idx})">
+          <div class="shop-cb">${item.checked?'✓':''}</div>
+          <span class="shop-item-name">${item.name}</span>
+          <span class="shop-item-qty" style="font-size:11px;color:var(--gris2)">${item.recipe}</span>
+        </div>
+      `).join('')}
+    </div>`;
+  }).join('');
+}
+
+function getCatEmoji(cat){
+  const m={'Proteínas':'🥩','Verduras y hortalizas':'🥦','Frutas':'🍎','Granos y legumbres':'🌾','Lácteos':'🥛','Condimentos y especias':'🧂','Otros':'📦'};
+  return m[cat]||'📦';
+}
+
+function toggleShopItem(cat,idx){
+  if(!shopItems[cat]) return;
+  shopItems[cat][idx].checked=!shopItems[cat][idx].checked;
+  localStorage.setItem('nutrislim_shop',JSON.stringify(shopItems));
+  renderShop();
+}
+
+function updateProgress(){
+  let total=0,checked=0;
+  Object.values(shopItems).forEach(items=>{total+=items.length;checked+=items.filter(i=>i.checked).length;});
+  const pct=total?Math.round(checked/total*100):0;
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progText').textContent=`${checked} / ${total} comprados (${pct}%)`;
+}
+
+function checkAll(){
+  Object.keys(shopItems).forEach(cat=>shopItems[cat].forEach(i=>i.checked=true));
+  localStorage.setItem('nutrislim_shop',JSON.stringify(shopItems));
+  renderShop();
+}
+function uncheckAll(){
+  Object.keys(shopItems).forEach(cat=>shopItems[cat].forEach(i=>i.checked=false));
+  localStorage.setItem('nutrislim_shop',JSON.stringify(shopItems));
+  renderShop();
+}
+
+// ========== PRINT / PDF ==========
+function printRecipe(){
+  const r=RECETAS.find(x=>x.id===currentRecipeId);
+  if(!r) return;
+  const p=portions;
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${r.nombre} — NutriSlim Pro</title>
+  <style>body{font-family:Georgia,serif;max-width:680px;margin:40px auto;padding:20px;color:#212529}
+  h1{color:#2d6a4f;font-size:26px;margin-bottom:4px}
+  .meta{color:#6c757d;font-size:13px;margin-bottom:20px}
+  .emoji{font-size:56px;text-align:center;display:block;margin:12px 0}
+  .macros{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+  .mac{background:#f8f9fa;border-radius:8px;padding:10px;text-align:center;border:1px solid #dee2e6}
+  .mac .v{font-size:20px;font-weight:bold;display:block}.mac .l{font-size:10px;color:#6c757d}
+  .mac.c .v{color:#e76f51}.mac.pr .v{color:#2d6a4f}.mac.f .v{color:#7b5ea7}.mac.g .v{color:#f4a261}
+  h2{color:#2d6a4f;font-size:17px;border-bottom:2px solid #d8f3dc;padding-bottom:6px;margin-top:22px}
+  .ig{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ii{background:#f8f9fa;padding:6px 9px;border-radius:6px;font-size:13px}
+  .st{display:flex;gap:10px;margin:9px 0}.sn{background:#2d6a4f;color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;flex-shrink:0}
+  .st-t{font-size:13px;line-height:1.6;padding-top:4px}
+  .ft{margin-top:36px;text-align:center;font-size:11px;color:#adb5bd;border-top:1px solid #dee2e6;padding-top:12px}
+  </style></head><body>
+  <span class="emoji">${r.emoji}</span>
+  <h1>${r.nombre}</h1>
+  <div class="meta">${r.tipo==='plato'?'Plato Principal':r.tipo==='postre'?'Postre Saludable':r.tipo==='desayuno'?'Desayuno':r.tipo==='snack'?'Snack':'Bebida Detox'} &nbsp;•&nbsp; ⏱ ${r.tiempo} min &nbsp;•&nbsp; ${r.dif} &nbsp;•&nbsp; ${p} ${p===1?'porción':'porciones'}</div>
+  <p style="font-size:14px;color:#495057">${r.desc}</p>
+  <div class="macros">
+    <div class="mac c"><span class="v">${r.cal*p}</span><span class="l">Calorías</span></div>
+    <div class="mac pr"><span class="v">${r.prot*p}g</span><span class="l">Proteína</span></div>
+    <div class="mac f"><span class="v">${r.fibra*p}g</span><span class="l">Fibra</span></div>
+    <div class="mac g"><span class="v">${r.grasa*p}g</span><span class="l">Grasa</span></div>
+  </div>
+  <h2>Ingredientes</h2>
+  <div class="ig">${r.ing.map(i=>`<div class="ii">• ${i}</div>`).join('')}</div>
+  <h2>Preparación</h2>
+  ${r.pasos.map((paso,i)=>`<div class="st"><div class="sn">${i+1}</div><div class="st-t">${paso}</div></div>`).join('')}
+  <div class="ft">NutriSlim Pro — Recetas Saludables para Bajar de Peso</div>
+  <script>window.onload=()=>{window.print()}<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+function exportSinglePDF(){printRecipe();}
+
+function printAll(){
+  const tipos=['plato','postre','desayuno','snack','bebida'];
+  const labels={plato:'🥘 Platos Principales',postre:'🍓 Postres Saludables',desayuno:'☀️ Desayunos',snack:'🍎 Snacks',bebida:'🥤 Bebidas Detox'};
+  let html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>NutriSlim Pro — Catálogo Completo</title>
+  <style>body{font-family:Georgia,serif;max-width:960px;margin:0 auto;padding:20px;color:#212529}
+  h1{color:#2d6a4f;text-align:center;font-size:30px;margin-bottom:4px}
+  .sub{text-align:center;color:#6c757d;font-size:14px;margin-bottom:36px}
+  h2.sec{color:#2d6a4f;font-size:21px;border-bottom:3px solid #d8f3dc;margin-top:36px;padding-bottom:8px}
+  .rb{break-inside:avoid;border:1px solid #dee2e6;border-radius:10px;padding:14px;margin-bottom:16px;page-break-inside:avoid}
+  .rn{font-size:17px;font-weight:bold;color:#2d6a4f}.rm{font-size:12px;color:#6c757d;margin:4px 0 8px}
+  .mr{display:flex;gap:14px;margin:8px 0;flex-wrap:wrap}.m{font-size:12px}
+  .il{columns:2;font-size:12px;margin:8px 0}.il li{margin-bottom:3px}
+  .sl{font-size:12px}.sl li{margin-bottom:4px;line-height:1.5}
+  .ft{text-align:center;font-size:11px;color:#adb5bd;margin-top:36px;border-top:1px solid #dee2e6;padding-top:12px}
+  @media print{.rb{page-break-inside:avoid}}</style></head><body>
+  <h1>🥗 NutriSlim Pro</h1>
+  <div class="sub">Catálogo completo · ${RECETAS.length} recetas saludables para bajar de peso</div>`;
+  tipos.forEach(tipo=>{
+    const recs=RECETAS.filter(r=>r.tipo===tipo);
+    if(!recs.length) return;
+    html+=`<h2 class="sec">${labels[tipo]}</h2>`;
+    recs.forEach(r=>{
+      html+=`<div class="rb">
+        <div class="rn">${r.emoji} ${r.nombre}</div>
+        <div class="rm">${r.desc} &nbsp;|&nbsp; ⏱ ${r.tiempo} min &nbsp;|&nbsp; ${r.dif}</div>
+        <div class="mr"><div class="m">🔥 <b>${r.cal} kcal</b></div><div class="m">💪 <b>${r.prot}g</b> proteína</div><div class="m">🌾 <b>${r.fibra}g</b> fibra</div><div class="m">🫒 <b>${r.grasa}g</b> grasa</div></div>
+        <b style="font-size:12px">Ingredientes:</b><ul class="il">${r.ing.map(i=>`<li>${i}</li>`).join('')}</ul>
+        <b style="font-size:12px">Preparación:</b><ol class="sl">${r.pasos.map(p=>`<li>${p}</li>`).join('')}</ol>
+      </div>`;
+    });
+  });
+  html+=`<div class="ft">NutriSlim Pro — ${RECETAS.length} recetas saludables para bajar de peso</div>
+  <script>window.onload=()=>{window.print()}<\/script></body></html>`;
+  const w=window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+function exportAll(){printAll();}
+
+function printPlan(){
+  if(!weekPlan){showNotif('Primero genera el plan');return;}
+  let html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Plan Semanal NutriSlim</title>
+  <style>body{font-family:Arial,sans-serif;max-width:1000px;margin:0 auto;padding:20px}
+  h1{color:#2d6a4f;text-align:center;font-size:24px;margin-bottom:4px}
+  .sub{text-align:center;color:#6c757d;font-size:13px;margin-bottom:24px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{background:#2d6a4f;color:#fff;padding:10px;text-align:center}
+  td{padding:8px;border:1px solid #dee2e6;vertical-align:top}
+  .meal-type{font-size:10px;font-weight:bold;color:#6c757d;text-transform:uppercase}
+  .meal-name{font-size:12px;font-weight:600;color:#2d6a4f;margin-top:2px}
+  .meal-cal{font-size:11px;color:#e76f51}
+  .day-total{background:#d8f3dc;color:#1b4332;font-weight:bold;text-align:center;padding:6px;font-size:12px}
+  </style></head><body>
+  <h1>📅 Plan Semanal NutriSlim</h1>
+  <div class="sub">Generado el ${new Date().toLocaleDateString('es-PE')}</div>
+  <table><tr><th>Comida</th>${DIAS.map(d=>`<th>${d}</th>`).join('')}</tr>`;
+  MEALS.forEach(meal=>{
+    html+=`<tr><td><b>${MEAL_LABELS[meal]}</b></td>`;
+    DIAS.forEach(dia=>{
+      const r=RECETAS.find(x=>x.id===weekPlan[dia][meal]);
+      html+=`<td><div class="meal-name">${r?r.emoji+' '+r.nombre:'—'}</div><div class="meal-cal">${r?r.cal+' kcal':''}</div></td>`;
+    });
+    html+=`</tr>`;
+  });
+  html+=`<tr><td><b>TOTAL</b></td>`;
+  DIAS.forEach(dia=>{
+    const total=MEALS.reduce((s,m)=>{const r=RECETAS.find(x=>x.id===weekPlan[dia][m]);return s+(r?r.cal:0);},0);
+    html+=`<td class="day-total">${total} kcal</td>`;
+  });
+  html+=`</tr></table><script>window.onload=()=>{window.print()}<\/script></body></html>`;
+  const w=window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+function printShop(){
+  if(!shopItems||!Object.keys(shopItems).length){showNotif('La lista está vacía');return;}
+  let html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Lista de Compras NutriSlim</title>
+  <style>body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;padding:20px}
+  h1{color:#2d6a4f;font-size:22px;margin-bottom:4px}
+  .sub{color:#6c757d;font-size:13px;margin-bottom:24px}
+  h2{color:#2d6a4f;font-size:15px;margin-top:20px;border-bottom:2px solid #d8f3dc;padding-bottom:4px}
+  .item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #f8f9fa;align-items:center}
+  .cb{width:16px;height:16px;border:2px solid #2d6a4f;border-radius:3px;flex-shrink:0}
+  .nm{font-size:13px;flex:1}
+  .rec{font-size:11px;color:#6c757d}
+  </style></head><body>
+  <h1>🛒 Lista de Compras</h1>
+  <div class="sub">Generada desde el Plan Semanal NutriSlim — ${new Date().toLocaleDateString('es-PE')}</div>`;
+  Object.entries(shopItems).forEach(([cat,items])=>{
+    if(!items.length) return;
+    html+=`<h2>${getCatEmoji(cat)} ${cat}</h2>`;
+    items.forEach(item=>{
+      html+=`<div class="item"><div class="cb ${item.checked?'style="background:#2d6a4f"':''}"></div><span class="nm">${item.name}</span><span class="rec">${item.recipe}</span></div>`;
+    });
+  });
+  html+=`<script>window.onload=()=>{window.print()}<\/script></body></html>`;
+  const w=window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+// ========== NOTIFICATIONS ==========
+function showNotif(msg){
+  const el=document.getElementById('notif');
+  el.textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+// ========== SCROLL TOP ==========
+window.addEventListener('scroll',()=>{
+  document.getElementById('toTop').classList.toggle('show',window.scrollY>400);
+});
+
+// ========== CALISTENIA DATA ==========
+const RUTINAS = [
+  // PRINCIPIANTE + PÉRDIDA DE PESO
+  {id:1,emoji:'🔥',nombre:'Quema Grasa Express',nivel:'principiante',objetivo:'perdida',duracion:20,calorias:200,series:'3',musculo:'Full Body',equipo:'Sin equipo',desc:'Circuito de alta intensidad para principiantes. Quema calorías con ejercicios básicos y descanso controlado.',
+   calentamiento:['Marcha en el lugar 2 min','Rotación de hombros y cuello 1 min','Círculos de cadera 1 min','Estiramiento lateral 30 seg cada lado'],
+   ejercicios:[
+    {nombre:'Sentadillas básicas',series:'3 x 15 reps',desc:'Pies al ancho de hombros, baja hasta que muslos queden paralelos al suelo, espalda recta.',tip:'Mantén el peso en los talones, no en las puntas'},
+    {nombre:'Flexiones de rodillas',series:'3 x 10 reps',desc:'Posición de plancha con rodillas en el suelo. Baja el pecho hasta casi tocar el suelo.',tip:'Si puedes hacer 15 fácil, pasa a flexiones completas'},
+    {nombre:'Elevaciones de cadera (glute bridge)',series:'3 x 20 reps',desc:'Acostado boca arriba, rodillas dobladas, empuja las caderas hacia arriba contrayendo glúteos.',tip:'Sostén 2 segundos arriba en cada repetición'},
+    {nombre:'Mountain climbers lentos',series:'3 x 20 reps',desc:'En posición de plancha, lleva rodillas al pecho alternando. Ritmo controlado.',tip:'Mantén las caderas bajas y el core activado'},
+    {nombre:'Saltos de tijera suaves',series:'3 x 20 reps',desc:'Jumping jacks clásicos. Brazos arriba cuando pies se separan.',tip:'Si hay impacto en rodillas, hazlo sin saltar'}
+   ],
+   enfriamiento:['Estiramiento de cuádriceps 30 seg cada pierna','Estiramiento de pantorrillas 30 seg','Child pose 1 min','Respiración profunda 2 min']},
+
+  {id:2,emoji:'🌅',nombre:'Rutina Matutina Activadora',nivel:'principiante',objetivo:'flexibilidad',duracion:15,calorias:100,series:'2',musculo:'Full Body',equipo:'Sin equipo',desc:'Perfecta para arrancar el día. Activa el cuerpo suavemente con movimientos controlados de movilidad y fuerza ligera.',
+   calentamiento:['Respiraciones profundas 1 min','Rotaciones cervicales suaves 30 seg','Círculos de brazos 1 min'],
+   ejercicios:[
+    {nombre:'Sun salutation simplificado',series:'3 repeticiones',desc:'Posición de pie → brazos arriba → doblar hacia adelante → plancha → cobra → downward dog → de vuelta.',tip:'Mueve a tu propio ritmo, no hay prisa'},
+    {nombre:'Sentadillas con pausa',series:'2 x 12 reps',desc:'Sentadilla normal pero con 3 segundos de pausa abajo antes de subir.',tip:'La pausa aumenta la activación muscular'},
+    {nombre:'Bird dog',series:'2 x 10 reps por lado',desc:'En cuatro puntos, extiende brazo derecho y pierna izquierda simultáneamente. Alterna.',tip:'Mantén la espalda completamente plana, no arquear'},
+    {nombre:'Rotación torácica',series:'2 x 10 reps por lado',desc:'Sentado con piernas cruzadas, rota el torso llevando un brazo hacia atrás.',tip:'La rotación es del tronco, no de la cadera'}
+   ],
+   enfriamiento:['Pigeon pose 1 min por lado','Estiramiento de espalda baja','Savasana 2 min']},
+
+  {id:3,emoji:'💃',nombre:'Cardio Bajo Impacto',nivel:'principiante',objetivo:'perdida',duracion:25,calorias:180,series:'3',musculo:'Piernas / Cardio',equipo:'Sin equipo',desc:'Rutina de cardio sin saltos, ideal para principiantes o personas con problemas de rodilla. Efectiva para quemar calorías.',
+   calentamiento:['Marcha elevando rodillas 2 min','Kicks hacia adelante 1 min','Rotación de tobillos 30 seg'],
+   ejercicios:[
+    {nombre:'Marcha con rodillas altas',series:'3 x 60 seg',desc:'Marcha en el lugar elevando las rodillas lo más alto posible, coordinando con brazos.',tip:'El objetivo es mantener ritmo constante, no velocidad'},
+    {nombre:'Squat lateral (paso lateral)',series:'3 x 30 seg',desc:'Paso lateral con sentadilla al bajar. Derecha → squat → izquierda → squat.',tip:'Mantén el pecho levantado todo el tiempo'},
+    {nombre:'Patada de glúteo de pie',series:'3 x 15 reps por pierna',desc:'De pie, lleva el talón hacia el glúteo. Mantén el cuerpo erguido.',tip:'Puedes apoyarte en una pared para equilibrio'},
+    {nombre:'Abdominales bici lento',series:'3 x 20 reps',desc:'Acostado, simula pedalear llevando codo al lado contrario.',tip:'El cuello debe estar relajado, manos detrás de la cabeza sin jalar'}
+   ],
+   enfriamiento:['Estiramiento de caderas','Estiramiento de isquiotibiales','Foam rolling si disponible']},
+
+  // INTERMEDIO + PÉRDIDA DE PESO
+  {id:4,emoji:'⚡',nombre:'HIIT Calistenia 30/30',nivel:'intermedio',objetivo:'perdida',duracion:30,calorias:320,series:'4',musculo:'Full Body',equipo:'Sin equipo',desc:'High Intensity Interval Training usando tu peso corporal. 30 segundos de trabajo, 30 segundos de descanso. Máxima quema de grasa.',
+   calentamiento:['Jogging en el lugar 2 min','Jumping jacks 1 min','Circunducción de brazos amplios 30 seg','Hip rotations dinámicas 30 seg'],
+   ejercicios:[
+    {nombre:'Burpees',series:'4 x 30 seg',desc:'De pie → sentadilla → plancha → flexión → plancha → salto con brazos arriba. Un movimiento continuo.',tip:'Si es muy intenso, omite el salto al final'},
+    {nombre:'Jump squats',series:'4 x 30 seg',desc:'Sentadilla explosiva terminando en salto, aterrizando suavemente con rodillas flexionadas.',tip:'Aterriza en silencio, absorbe el impacto con las rodillas'},
+    {nombre:'Flexiones explosivas',series:'4 x 30 seg',desc:'Flexión normal pero empujando con fuerza para despegar las manos del suelo.',tip:'Modifica en superficie inclinada si es difícil'},
+    {nombre:'Sprint en el lugar',series:'4 x 30 seg',desc:'Carrera en el lugar a máxima velocidad, elevando rodillas y moviendo brazos fuerte.',tip:'Mantén el core apretado para proteger la espalda'},
+    {nombre:'Plank shoulder tap',series:'4 x 30 seg',desc:'En plancha, toca el hombro contrario alternando sin que las caderas oscilen.',tip:'Separa los pies para más estabilidad'}
+   ],
+   enfriamiento:['Downward dog 1 min','Estiramiento de pecho y hombros','Estiramiento completo de piernas','Respiración diafragmática 3 min']},
+
+  {id:5,emoji:'🏃',nombre:'Cardio + Core Combo',nivel:'intermedio',objetivo:'perdida',duracion:35,calorias:290,series:'3',musculo:'Core / Cardio',equipo:'Sin equipo',desc:'Combinación de cardio y trabajo de núcleo para definir la zona media mientras se quema grasa corporal.',
+   calentamiento:['Cat-cow 1 min','Dead bug lento 1 min','Rotaciones de columna 30 seg por lado'],
+   ejercicios:[
+    {nombre:'Skipping (salto a la cuerda sin cuerda)',series:'3 x 2 min',desc:'Simula saltar a la cuerda: pies alternados, muñecas rotando, ritmo constante.',tip:'Empieza lento y acelera progresivamente'},
+    {nombre:'Hollow body hold',series:'3 x 30 seg',desc:'Acostado boca arriba, brazos extendidos sobre la cabeza, levanta piernas y hombros ligeramente. Mantén.',tip:'La parte baja de la espalda SIEMPRE pegada al suelo'},
+    {nombre:'Russian twists',series:'3 x 20 reps',desc:'Sentado con pies levantados, rota el torso de lado a lado tocando el suelo.',tip:'El movimiento viene del core, no de los brazos'},
+    {nombre:'Leg raises',series:'3 x 15 reps',desc:'Acostado boca arriba, sube piernas estiradas hasta 90° y baja controlado.',tip:'Baja lento cuenta hasta 3, ese es el trabajo real'},
+    {nombre:'Bear crawl',series:'3 x 20 m',desc:'En cuatro puntos con rodillas 5 cm del suelo, avanza coordinando mano y pie contrarios.',tip:'Mantén la espalda completamente plana como una mesa'}
+   ],
+   enfriamiento:['Child pose 2 min','Estiramiento de oblicuos','Stretch de psoas','Relajación final']},
+
+  {id:6,emoji:'🦁',nombre:'Fuerza Tren Superior',nivel:'intermedio',objetivo:'fuerza',duracion:40,calorias:240,series:'4',musculo:'Pecho / Espalda / Hombros',equipo:'Sin equipo',desc:'Rutina enfocada en desarrollar fuerza y músculo en la parte superior usando variaciones de flexiones y empujes.',
+   calentamiento:['Rotación de hombros activa 2 min','Flexiones de pared 10 reps','Band pull-apart simulado 1 min'],
+   ejercicios:[
+    {nombre:'Flexiones estándar',series:'4 x 12 reps',desc:'Posición perfecta: cuerpo en línea recta de cabeza a talones. Codos a 45° del cuerpo.',tip:'Antes de bajar, aprieta glúteos y core. Todo el cuerpo es una tabla'},
+    {nombre:'Flexiones diamante',series:'4 x 8 reps',desc:'Manos juntas formando diamante bajo el pecho. Más énfasis en tríceps.',tip:'Los codos van hacia atrás, no hacia afuera'},
+    {nombre:'Flexiones arqueras (archer push-ups)',series:'3 x 6 reps por lado',desc:'Una mano al frente normal, el otro brazo extendido al lado. Baja hacia la mano del frente.',tip:'Progresión hacia la flexión a un brazo'},
+    {nombre:'Pike push-ups',series:'4 x 10 reps',desc:'Cadera en alto (forma de V invertida), baja la cabeza entre los brazos. Trabaja hombros.',tip:'Cuanto más vertical el cuerpo, más difícil'},
+    {nombre:'Dips en silla',series:'4 x 12 reps',desc:'Manos en el borde de una silla firme, baja el cuerpo flexionando codos hasta 90°.',tip:'Mantén la espalda pegada a la silla'}
+   ],
+   enfriamiento:['Estiramiento de pecho 1 min','Estiramiento de tríceps 30 seg por lado','Doorway stretch','Child pose 1 min']},
+
+  // INTERMEDIO + FUERZA
+  {id:7,emoji:'🦵',nombre:'Piernas y Glúteos',nivel:'intermedio',objetivo:'fuerza',duracion:40,calorias:260,series:'4',musculo:'Piernas / Glúteos',equipo:'Sin equipo',desc:'Rutina completa de tren inferior usando solo el peso corporal. Construye fuerza real en piernas y glúteos.',
+   calentamiento:['Círculos de cadera 1 min','Sentadillas con peso corporal 15 reps','Hip flexor stretch dinámico 1 min'],
+   ejercicios:[
+    {nombre:'Bulgarian split squat',series:'4 x 10 reps por pierna',desc:'Pie trasero en superficie elevada, baja el cuerpo hasta que rodilla trasera casi toque el suelo.',tip:'El pie delantero debe estar suficientemente adelante para que la rodilla no pase la punta'},
+    {nombre:'Sentadillas sumo',series:'4 x 15 reps',desc:'Pies muy abiertos (más del ancho de hombros), puntas hacia afuera. Baja con espalda recta.',tip:'Activa glúteos al subir, apriétalos en la parte superior'},
+    {nombre:'Hip thrust con pausa',series:'4 x 12 reps',desc:'Hombros en borde de sofá, pies en el suelo, empuja caderas arriba. Pausa 2 seg en la cima.',tip:'La fuerza viene del glúteo, no de la espalda baja'},
+    {nombre:'Wall sit',series:'4 x 45 seg',desc:'Espalda contra la pared, piernas en 90°. Mantén la posición sin moverse.',tip:'Si duele en las rodillas, sube un poco la posición'},
+    {nombre:'Single leg deadlift',series:'3 x 10 reps por pierna',desc:'De pie, inclina el torso hacia adelante levantando una pierna hacia atrás en línea con el cuerpo.',tip:'Mantén la pierna de apoyo ligeramente flexionada'}
+   ],
+   enfriamiento:['Pigeon pose 1.5 min por lado','Estiramiento de cuádriceps','Foam rolling de cuádriceps e isquiotibiales','Happy baby pose']},
+
+  {id:8,emoji:'🏗️',nombre:'Construcción de Espalda',nivel:'intermedio',objetivo:'fuerza',duracion:35,calorias:220,series:'4',musculo:'Espalda / Bíceps',equipo:'Barra de dominadas',desc:'Rutina para desarrollar espalda ancha y fuerte. Requiere una barra de dominadas o similar.',
+   calentamiento:['Dead hang 30 seg','Rotaciones de hombros 2 min','Shoulder blade squeeze 10 reps'],
+   ejercicios:[
+    {nombre:'Dominadas (pullups)',series:'4 x máx. reps',desc:'Agarre pronado (palmas hacia adelante), sube hasta que barbilla pase la barra.',tip:'Si no puedes hacer ninguna, empieza con negativas: salta arriba, baja lento en 5 seg'},
+    {nombre:'Australian pull-ups (filas)',series:'4 x 12 reps',desc:'Bajo una mesa firme o barra baja, cuelga con cuerpo inclinado y jala el pecho hacia la barra.',tip:'Cuanto más horizontal el cuerpo, más difícil'},
+    {nombre:'Superman holds',series:'4 x 15 reps',desc:'Boca abajo, levanta simultáneamente pecho y piernas del suelo. Sostén 2 seg.',tip:'Activa glúteos para proteger la espalda baja'},
+    {nombre:'Bodyweight rows',series:'3 x 12 reps',desc:'Similar a Australian pull-ups con agarre supino (palmas arriba). Activa más bíceps.',tip:'Mantén el cuerpo completamente rígido'}
+   ],
+   enfriamiento:['Dead hang pasivo 1 min','Estiramiento de latisimo','Child pose 1.5 min','Estiramiento de bíceps']},
+
+  // AVANZADO + PÉRDIDA DE PESO
+  {id:9,emoji:'🌪️',nombre:'Inferno HIIT',nivel:'avanzado',objetivo:'perdida',duracion:30,calorias:450,series:'5',musculo:'Full Body',equipo:'Sin equipo',desc:'Rutina de máxima intensidad para atletas avanzados. Quema masiva de calorías con ejercicios explosivos encadenados.',
+   calentamiento:['Jogging 3 min','Jumping jacks 2 min','Burpees lentos 5 reps','Inchworm walk-out 5 reps'],
+   ejercicios:[
+    {nombre:'Burpees con flexión',series:'5 x 45 seg (15 seg descanso)',desc:'Burpee completo con flexión en la posición baja y salto explosivo arriba.',tip:'Calidad sobre velocidad. Mejor 8 perfectos que 15 con mala forma'},
+    {nombre:'Tuck jumps',series:'5 x 30 seg (30 seg descanso)',desc:'Salto explosivo llevando las rodillas al pecho en el aire.',tip:'Aterriza suave. Si sientes las rodillas, reduce la altura'},
+    {nombre:'Planche lean progresivo',series:'5 x 20 seg',desc:'En plancha, inclina el cuerpo hacia adelante pasando los hombros frente a las manos.',tip:'Progresión hacia el planche completo'},
+    {nombre:'Pistol squat negativo',series:'4 x 5 reps por pierna',desc:'Con una pierna, baja lentamente a sentadilla completa. Usa apoyo si necesitas al subir.',tip:'El control en la bajada es el objetivo principal'},
+    {nombre:'L-sit en el suelo (progresión)',series:'5 x 15 seg',desc:'Apoya las manos en el suelo, eleva el cuerpo y extiende las piernas formando una L.',tip:'Empieza con una pierna doblada si es necesario'}
+   ],
+   enfriamiento:['Stretching completo de cadera 2 min','Estiramiento de columna','Respiración box breathing 4 min']},
+
+  // AVANZADO + FUERZA
+  {id:10,emoji:'🦅',nombre:'Movimientos de Habilidad',nivel:'avanzado',objetivo:'fuerza',duracion:50,calorias:300,series:'4',musculo:'Full Body / Habilidad',equipo:'Barra + paralelas',desc:'Rutina de fuerza relativa y habilidades gymnásticas. Desarrolla control corporal total.',
+   calentamiento:['Shoulder circles y mobiliización 3 min','Hollow body 5 x 20 seg','Wall handstand 3 x 20 seg'],
+   ejercicios:[
+    {nombre:'Handstand push-ups (HSPU)',series:'4 x 5 reps',desc:'Parado de manos contra la pared, flexiona codos hasta que la cabeza toque el suelo, empuja de vuelta.',tip:'Empieza con el rango parcial antes del rango completo'},
+    {nombre:'Muscle-ups negativo',series:'4 x 3 reps',desc:'Comienza encima de la barra (en fondos), baja lentamente a través de la fase de transición hasta colgar.',tip:'La fase excéntrica lenta es más valiosa que el movimiento completo'},
+    {nombre:'Front lever progressions',series:'4 x 15 seg',desc:'Colgado de barra, extiende el cuerpo horizontal frente a ti. Empieza con una pierna o rodillas dobladas.',tip:'Activa el dorsal jalando la barra hacia las caderas'},
+    {nombre:'Pseudo planche push-ups',series:'4 x 8 reps',desc:'Flexiones con manos apuntando hacia atrás y cuerpo inclinado hacia adelante.',tip:'Las muñecas necesitan precalentamiento específico'}
+   ],
+   enfriamiento:['Wrist stretches 2 min','Shoulder mobility completa 2 min','Hip flexor stretch profundo','Savasana 3 min']},
+
+  {id:11,emoji:'🗿',nombre:'Fuerza Absoluta Sin Equipo',nivel:'avanzado',objetivo:'fuerza',duracion:45,calorias:280,series:'5',musculo:'Full Body',equipo:'Sin equipo',desc:'La rutina más exigente sin equipamiento. Progresiones avanzadas de calistenia para máxima fuerza relativa.',
+   calentamiento:['Movilización articular completa 5 min','Hollow body 3 x 30 seg','Pike stretch dinámico'],
+   ejercicios:[
+    {nombre:'One-arm push-up progresion',series:'5 x 5 reps por lado',desc:'Flexión con una sola mano. Empieza con piernas separadas para estabilidad.',tip:'La clave es mantener el cuerpo completamente rígido y no rotar'},
+    {nombre:'Pistol squats completos',series:'5 x 8 reps por pierna',desc:'Sentadilla completa a una pierna con la otra extendida al frente.',tip:'Usa una superficie de apoyo suave si pierdes el equilibrio'},
+    {nombre:'Dragon flag negativo',series:'4 x 4 reps',desc:'Acostado en banco o suelo, levanta el cuerpo rígido desde los hombros. Baja muy lento.',tip:'El cuerpo se mueve como una tabla, nunca doblar por la cadera'},
+    {nombre:'V-ups',series:'5 x 12 reps',desc:'Acostado, sube simultáneamente piernas y torso formando una V. Manos tocan los pies.',tip:'Exhala con fuerza al subir para activar el core profundo'}
+   ],
+   enfriamiento:['Stretching completo 5 min','Foam rolling espalda y piernas','Respiración profunda diafragmática']},
+
+  // FLEXIBILIDAD (todos niveles)
+  {id:12,emoji:'🧘',nombre:'Yoga Fluido para Pérdida de Peso',nivel:'principiante',objetivo:'flexibilidad',duracion:30,calorias:150,series:'2',musculo:'Flexibilidad / Core',equipo:'Mat de yoga',desc:'Secuencia de yoga dinámico que combina flexibilidad, balance y fuerza ligera. Perfecta para días de recuperación activa.',
+   calentamiento:['Respiración ujjayi 2 min','Cat-cow 1 min','Movimiento intuitivo del cuerpo'],
+   ejercicios:[
+    {nombre:'Sun salutation A (completo)',series:'5 rondas',desc:'Tadasana → Uttanasana → Chaturanga → Cobra o Upward dog → Downward dog. Fluye con la respiración.',tip:'Un movimiento por respiración. Inhala al expandir, exhala al doblar'},
+    {nombre:'Warrior flow (I → II → III)',series:'3 reps por lado',desc:'Guerrero I → Guerrero II → Guerrero III. Mantén cada posición 5 respiraciones.',tip:'Mira un punto fijo para el equilibrio en Warrior III'},
+    {nombre:'Chair pose pulsaciones',series:'3 x 20 pulsaciones',desc:'En silla (Utkatasana), pequeños pulsos de 3-4 cm. Mantén los brazos activos arriba.',tip:'El peso va en los talones, no en las puntas de los pies'},
+    {nombre:'Core plank sequence',series:'2 rondas',desc:'Plancha → plancha lateral derecha → plancha central → plancha lateral izquierda. 30 seg cada una.',tip:'Respira de forma continua, no contengas el aliento'}
+   ],
+   enfriamiento:['Pigeon pose 2 min por lado','Yin forward fold 2 min','Supine twist 1 min por lado','Savasana 3 min']},
+
+  {id:13,emoji:'🌊',nombre:'Movilidad y Recuperación',nivel:'principiante',objetivo:'flexibilidad',duracion:20,calorias:80,series:'1',musculo:'Movilidad Total',equipo:'Mat de yoga',desc:'Rutina de recuperación activa para días de descanso. Mantiene el cuerpo flexible y reduce el dolor muscular.',
+   calentamiento:['Respiraciones profundas 2 min'],
+   ejercicios:[
+    {nombre:'World Greatest Stretch',series:'5 reps por lado',desc:'Zancada al frente, mano interior en el suelo, rota el torso abriendo el brazo hacia el cielo.',tip:'Trabaja cadera, columna toracica y hombros simultaneamente'},
+    {nombre:'90/90 hip stretch',series:'2 min por lado',desc:'Sentado, una pierna en 90° al frente y otra en 90° hacia atrás. Siéntate entre ambas.',tip:'No uses fuerza para bajar, deja que la gravedad actúe'},
+    {nombre:'Couch stretch',series:'2 min por lado',desc:'Rodilla apoyada en la pared, pie hacia arriba. Abre la cadera hacia adelante.',tip:'Uno de los mejores estiramientos del psoas y cuádriceps'},
+    {nombre:'Thoracic extension en rodillo',series:'10 extensiones lentas',desc:'Rodillo bajo la espalda media, brazos cruzados al pecho, extiende la columna hacia atrás.',tip:'Si no tienes rodillo, usa una toalla enrollada'}
+   ],
+   enfriamiento:['Legs up the wall 3 min','Relaxation breathing','Body scan meditación 3 min']},
+
+  {id:14,emoji:'🌸',nombre:'Flexibilidad Profunda',nivel:'intermedio',objetivo:'flexibilidad',duracion:40,calorias:120,series:'1',musculo:'Flexibilidad / Cadena Posterior',equipo:'Mat de yoga',desc:'Sesión de flexibilidad avanzada con stretching estático profundo. Ideal después de entrenar o por la noche.',
+   calentamiento:['Camina 5 min o marcha en el lugar','Movilidad articular de abajo hacia arriba'],
+   ejercicios:[
+    {nombre:'Forward fold profundo',series:'3 x 2 min',desc:'De pie, dobla lentamente llevando manos al suelo. Con cada exhalación profundiza más.',tip:'Pequeñas flexiones de rodillas ayudan si la tensión es muy alta'},
+    {nombre:'Half splits progresivos',series:'2 min por pierna',desc:'Una pierna extendida al frente, otra doblada. Inclínate sobre la pierna extendida.',tip:'Mantén el pie en flexión (punta hacia arriba) para mayor intensidad'},
+    {nombre:'Butterfly stretch activo',series:'3 x 90 seg',desc:'Sentado con plantas de los pies juntas, lleva rodillas al suelo con pequeños pulsos.',tip:'Lleva el torso hacia los pies para profundizar más'},
+    {nombre:'Spinal twist supino',series:'2 min por lado',desc:'Acostado, lleva rodilla doblada al lado contrario mirando hacia el opuesto.',tip:'Ambos hombros deben permanecer en el suelo'}
+   ],
+   enfriamiento:['Respiración relajante 4-7-8','Visualización positiva 2 min']},
+
+  // RUTINAS ESPECIALES
+  {id:15,emoji:'🎯',nombre:'Core de Acero',nivel:'intermedio',objetivo:'fuerza',duracion:25,calorias:180,series:'4',musculo:'Core / Abdominales',equipo:'Sin equipo',desc:'Rutina dedicada exclusivamente al trabajo de núcleo. Un core fuerte mejora todos los demás ejercicios y postura.',
+   calentamiento:['Dead bug 10 reps','Cat-cow 1 min','Respiración diafragmática activa'],
+   ejercicios:[
+    {nombre:'Plank estático',series:'4 x 60 seg',desc:'Posición perfecta: cuerpo como tabla, codos bajo los hombros, core y glúteos activos.',tip:'Si 60 seg es fácil, añade un saco de arena en la espalda'},
+    {nombre:'Ab wheel rollout (o slide)',series:'4 x 8 reps',desc:'De rodillas, extiende los brazos hacia adelante y vuelve. Si no tienes rueda, usa platos en suelo liso.',tip:'El control en la vuelta es más importante que llegar muy lejos'},
+    {nombre:'Copenhagen plank',series:'3 x 30 seg por lado',desc:'Plancha lateral con el pie de arriba apoyado en una silla o banco.',tip:'Activa el aductor para subir la cadera'},
+    {nombre:'Hanging knee raise',series:'4 x 15 reps',desc:'Colgado de barra, sube las rodillas al pecho de forma controlada. Baja sin balancear.',tip:'El objetivo es el core, no llegar lo más alto posible'},
+    {nombre:'Dragon flag parcial',series:'3 x 6 reps',desc:'Acostado en banco, levanta el cuerpo rígido hasta 45°. Baja lento.',tip:'Mantén la zona lumbar apoyada si sientes compresión'}
+   ],
+   enfriamiento:['Child pose 2 min','Cat-cow 1 min','Estiramiento de recto abdominal']},
+
+  {id:16,emoji:'🌙',nombre:'Rutina Nocturna Relajante',nivel:'principiante',objetivo:'flexibilidad',duracion:20,calorias:70,series:'1',musculo:'Relajación / Flexibilidad',equipo:'Mat de yoga',desc:'Perfecta para antes de dormir. Relaja el sistema nervioso, reduce el cortisol y mejora la calidad del sueño.',
+   calentamiento:['Respiración cuadrada 4 ciclos'],
+   ejercicios:[
+    {nombre:'Child pose (Balasana)',series:'3 min',desc:'Rodillas al suelo, siéntate sobre los talones, lleva los brazos al frente. Relaja toda la espalda.',tip:'Puedes separar las rodillas si hay tensión en la espalda baja'},
+    {nombre:'Figura 4 en el suelo',series:'2 min por pierna',desc:'Acostado, cruza un tobillo sobre la rodilla contraria, jala la pierna hacia el pecho.',tip:'Cuanto más acercas la pierna, más intenso el estiramiento de la cadera'},
+    {nombre:'Legs up the wall',series:'5 min',desc:'Acostado con las piernas verticales sobre la pared. Relaja todo el cuerpo.',tip:'Excelente para drenar las piernas y calmar el sistema nervioso'},
+    {nombre:'Body scan + respiración',series:'5 min',desc:'Acostado boca arriba, recorre mentalmente cada parte del cuerpo relajando conscientemente.',tip:'Inhala por 4 seg, sostén 2 seg, exhala por 6 seg para máxima relajación'}
+   ],
+   enfriamiento:['Savasana completo 5 min']},
+
+  {id:17,emoji:'🏆',nombre:'Reto 100 Reps',nivel:'avanzado',objetivo:'perdida',duracion:20,calorias:400,series:'Según pace',musculo:'Full Body',equipo:'Sin equipo',desc:'Completa 100 repeticiones de cada ejercicio lo más rápido posible. Registra tu tiempo y mejóralo cada semana.',
+   calentamiento:['Jogging 3 min','Estiramiento dinámico completo','Respiración de activación 10 respiraciones profundas'],
+   ejercicios:[
+    {nombre:'100 Sentadillas',series:'Completa las 100',desc:'Divide en series de 20-25 con 30 seg de descanso entre ellas. Forma perfecta siempre.',tip:'Descanso = el tiempo que necesites, no más'},
+    {nombre:'100 Flexiones',series:'Completa las 100',desc:'Divide como necesites. Pueden ser 10x10, 5x20, o una pirámide.',tip:'Modifica a rodillas si necesitas, pero completa las 100'},
+    {nombre:'100 Hip bridges',series:'Completa las 100',desc:'Máxima contracción de glúteo en cada repetición.',tip:'Rápido está bien, pero no pierdas la activación del glúteo'},
+    {nombre:'100 Mountain climbers',series:'Completa las 100',desc:'Cuenta solo el lado derecho para llegar a 100 (200 total).',tip:'El tiempo total es tu marca personal. Mejórala cada semana'}
+   ],
+   enfriamiento:['Estiramiento completo 5 min','Hidratación y recuperación']},
+
+  {id:18,emoji:'🌟',nombre:'Full Body Equilibrio',nivel:'intermedio',objetivo:'fuerza',duracion:45,calorias:310,series:'3',musculo:'Full Body Equilibrado',equipo:'Sin equipo',desc:'Rutina perfectamente equilibrada que trabaja empuje, jalón, pierna y core en proporciones iguales. Ideal para el día completo.',
+   calentamiento:['Foam rolling general 2 min','Movilidad articular dinámica 3 min','2 rounds: 10 sentadillas + 5 flexiones + 10 hip bridges'],
+   ejercicios:[
+    {nombre:'Pull (dominadas o filas)',series:'3 x 10 reps',desc:'Si tienes barra: dominadas. Si no: filas bajo una mesa firme. Jala los codos hacia las caderas.',tip:'El movimiento de jalar equilibra el de empujar y previene lesiones de hombro'},
+    {nombre:'Push (flexiones variadas)',series:'3 x 12 reps',desc:'Alterna cada serie: flexiones anchas → flexiones neutras → flexiones diamante.',tip:'La variación activa diferentes porciones del pectoral'},
+    {nombre:'Squat (sentadillas)',series:'3 x 15 reps',desc:'Sentadilla profunda hasta que los muslos superen el paralelo. Activa glúteos al subir.',tip:'El tobillo en dorsiflexión (talón pegado al suelo) es clave'},
+    {nombre:'Hinge (hip hinge)',series:'3 x 12 reps',desc:'Good morning con peso corporal o single leg deadlift. Bisagra de cadera, espalda recta.',tip:'Imagina que empujas las caderas hacia atrás sin doblar la espalda'},
+    {nombre:'Core anti-rotación',series:'3 x 30 seg por lado',desc:'Plancha lateral con rotación: lleva el brazo bajo el cuerpo y vuelve a extender.',tip:'El objetivo es resistir la rotación, no producirla'}
+   ],
+   enfriamiento:['Movilidad de cadera 2 min','Espalda y hombros 2 min','Cierre con respiración consciente']}
+];
+
+// ========== CALISTENIA STATE ==========
+let ejFiltroNivel = 'todos';
+let ejFiltroObj = 'todos';
+let currentEjId = null;
+let progresoSemana = JSON.parse(localStorage.getItem('nutrislim_progreso') || '{}');
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+
+// ========== RENDER EJERCICIOS ==========
+function renderEjercicios() {
+  let list = RUTINAS.filter(r => {
+    const mn = ejFiltroNivel === 'todos' || r.nivel === ejFiltroNivel;
+    const mo = ejFiltroObj === 'todos' || r.objetivo === ejFiltroObj;
+    return mn && mo;
+  });
+  document.getElementById('ejCount').textContent = list.length;
+  const grid = document.getElementById('ejGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="text-align:center;padding:40px;color:var(--gris);grid-column:1/-1"><p>No hay rutinas con esos filtros.</p></div>';
+    return;
+  }
+  const nivelLabel = {principiante:'🟢 Principiante', intermedio:'🟡 Intermedio', avanzado:'🔴 Avanzado'};
+  const objLabel = {perdida:'🔥 Pérdida de peso', fuerza:'💪 Fuerza', flexibilidad:'🧘 Flexibilidad'};
+  const nivelClass = {principiante:'lvl-p', intermedio:'lvl-i', avanzado:'lvl-a'};
+  grid.innerHTML = list.map(r => `
+    <div class="ej-card" onclick="openEjercicio(${r.id})">
+      <div class="ej-card-top">
+        <div class="ej-card-head">
+          <div>
+            <div class="ej-name">${r.emoji} ${r.nombre}</div>
+            <div class="ej-badges">
+              <span class="lvl-badge ${nivelClass[r.nivel]}">${nivelLabel[r.nivel]}</span>
+              <span class="obj-badge">${objLabel[r.objetivo]}</span>
+            </div>
+          </div>
+        </div>
+        <div class="ej-desc">${r.desc}</div>
+      </div>
+      <div class="ej-stats">
+        <div class="es calorias"><span class="es-v">${r.calorias}</span><span class="es-l">kcal ~</span></div>
+        <div class="es duracion"><span class="es-v">${r.duracion}'</span><span class="es-l">minutos</span></div>
+        <div class="es series"><span class="es-v">${r.series}</span><span class="es-l">series</span></div>
+        <div class="es musculo"><span class="es-v">${r.musculo}</span><span class="es-l">músculo</span></div>
+      </div>
+      <div class="ej-footer">
+        <span class="ej-equipo">🏠 ${r.equipo}</span>
+        <button class="btn-sm">Ver rutina</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setEjFilter(tipo, val, btn) {
+  if (tipo === 'nivel') {
+    ejFiltroNivel = val;
+    document.querySelectorAll('#ejFilters .ej-pill:nth-child(-n+5)').forEach(b => b.classList.remove('on'));
+  } else {
+    ejFiltroObj = val;
+  }
+  btn.classList.add('on');
+  renderEjercicios();
+}
+
+const YT_LINKS = {
+  'Sentadillas básicas':'https://www.youtube.com/results?search_query=sentadillas+basicas+calistenia+forma+correcta',
+  'Flexiones de rodillas':'https://www.youtube.com/results?search_query=flexiones+de+rodillas+principiantes',
+  'Burpees':'https://www.youtube.com/results?search_query=burpees+correctamente+ejercicio',
+  'Jump squats':'https://www.youtube.com/results?search_query=jump+squats+sentadilla+explosiva',
+  'Flexiones estándar':'https://www.youtube.com/results?search_query=flexiones+forma+correcta+calistenia',
+  'Flexiones diamante':'https://www.youtube.com/results?search_query=flexiones+diamante+triceps',
+  'Bulgarian split squat':'https://www.youtube.com/results?search_query=bulgarian+split+squat+calistenia',
+  'Hip thrust con pausa':'https://www.youtube.com/results?search_query=hip+thrust+peso+corporal+gluteos',
+  'Dominadas (pullups)':'https://www.youtube.com/results?search_query=dominadas+principiantes+calistenia',
+  'Handstand push-ups (HSPU)':'https://www.youtube.com/results?search_query=handstand+push+ups+progresion',
+  'Pistol squats completos':'https://www.youtube.com/results?search_query=pistol+squat+progresion+calistenia',
+  'Hollow body hold':'https://www.youtube.com/results?search_query=hollow+body+hold+calistenia+core',
+  'Plank estático':'https://www.youtube.com/results?search_query=plancha+correcta+core+calistenia',
+  'Mountain climbers lentos':'https://www.youtube.com/results?search_query=mountain+climbers+correctamente',
+  'Pike push-ups':'https://www.youtube.com/results?search_query=pike+push+ups+hombros+calistenia',
+  'Dragon flag negativo':'https://www.youtube.com/results?search_query=dragon+flag+progresion+core',
+  'Muscle-ups negativo':'https://www.youtube.com/results?search_query=muscle+up+negativo+progresion',
+  'L-sit en el suelo (progresión)':'https://www.youtube.com/results?search_query=l-sit+progresion+calistenia',
+};
+function getYtLink(nombre) {
+  return YT_LINKS[nombre] || `https://www.youtube.com/results?search_query=${encodeURIComponent(nombre+' calistenia forma correcta')}`;
+}
+
+// ========== MODAL EJERCICIO ==========
+function openEjercicio(id) {
+  const r = RUTINAS.find(x => x.id === id);
+  currentEjId = id;
+  timerSeconds = r.duracion * 60;
+  timerRunning = false;
+  if (timerInterval) clearInterval(timerInterval);
+
+  const nivelLabel = {principiante:'🟢 Principiante', intermedio:'🟡 Intermedio', avanzado:'🔴 Avanzado'};
+  const objLabel = {perdida:'🔥 Pérdida de peso', fuerza:'💪 Fuerza', flexibilidad:'🧘 Flexibilidad'};
+
+  document.getElementById('ejMTitle').textContent = r.nombre;
+  document.getElementById('ejMSub').textContent = `${nivelLabel[r.nivel]} • ${objLabel[r.objetivo]} • ${r.musculo}`;
+
+  document.getElementById('ejMBody').innerHTML = `
+    <div class="ej-modal-hero">
+      <div class="ej-modal-emoji">${r.emoji}</div>
+      <div class="ej-modal-info">
+        <h3>${r.nombre}</h3>
+        <p>${r.desc}</p>
+        <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+          <span style="background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;font-size:12px">🏠 ${r.equipo}</span>
+          <span style="background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;font-size:12px">⏱ ${r.duracion} min</span>
+          <span style="background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;font-size:12px">🔥 ~${r.calorias} kcal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ej-stat-row">
+      <div class="ej-stat-box"><span class="v" style="color:var(--naranja)">${r.calorias}</span><span class="l">kcal aprox.</span></div>
+      <div class="ej-stat-box"><span class="v">${r.duracion}'</span><span class="l">minutos</span></div>
+      <div class="ej-stat-box"><span class="v">${r.series}</span><span class="l">series</span></div>
+      <div class="ej-stat-box"><span class="v" style="font-size:13px">${r.ejercicios.length}</span><span class="l">ejercicios</span></div>
+    </div>
+
+    <!-- TIMER -->
+    <div class="timer-bar">
+      <div>
+        <div style="font-size:11px;color:var(--gris);margin-bottom:2px">⏱ Temporizador</div>
+        <div class="timer-display" id="timerDisp">${formatTime(r.duracion * 60)}</div>
+      </div>
+      <div class="timer-btns">
+        <button class="timer-btn t-start" id="timerStartBtn" onclick="toggleTimer(${r.duracion * 60})">▶ Iniciar</button>
+        <button class="timer-btn t-reset" onclick="resetTimer(${r.duracion * 60})">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="calentamiento-block">
+      <h4>🔥 Calentamiento (5 min antes)</h4>
+      <ul>${r.calentamiento.map(c => `<li>${c}</li>`).join('')}</ul>
+    </div>
+
+    <div style="margin-bottom:6px;font-size:13px;font-weight:600;color:var(--verde2)">🏋️ Ejercicios principales</div>
+    <div class="ejercicio-list">
+      ${r.ejercicios.map((ej, i) => `
+        <div class="ejercicio-item">
+          <div class="ejercicio-item-head">
+            <div class="ejercicio-item-name">
+              <span style="background:var(--verde);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${i+1}</span>
+              ${ej.nombre}
+              <a href="${getYtLink(ej.nombre)}" target="_blank" rel="noopener" style="font-size:10px;background:#ff0000;color:#fff;padding:3px 9px;border-radius:20px;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:600;white-space:nowrap;margin-left:6px">▶ YouTube</a>
+            </div>
+            <span class="ejercicio-item-series">${ej.series}</span>
+          </div>
+          <div class="ejercicio-item-desc">${ej.desc}</div>
+          <div class="ejercicio-item-tip">💡 ${ej.tip}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="enfriamiento-block">
+      <h4>❄️ Enfriamiento (después de entrenar)</h4>
+      <ul>${r.enfriamiento.map(e => `<li>${e}</li>`).join('')}</ul>
+    </div>
+  `;
+
+  document.getElementById('ejOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEjModal() {
+  document.getElementById('ejOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; timerRunning = false; }
+}
+function closeEjOverlay(e) {
+  if (e.target === document.getElementById('ejOverlay')) closeEjModal();
+}
+
+// ========== TIMER ==========
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+function toggleTimer(total) {
+  const btn = document.getElementById('timerStartBtn');
+  if (!timerRunning) {
+    timerRunning = true;
+    btn.textContent = '⏸ Pausar';
+    btn.className = 'timer-btn t-pause';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      const d = document.getElementById('timerDisp');
+      if (d) d.textContent = formatTime(timerSeconds);
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        if (btn) { btn.textContent = '✅ ¡Listo!'; btn.className = 'timer-btn t-start'; }
+        showNotif('🎉 ¡Rutina completada!');
+      }
+    }, 1000);
+  } else {
+    timerRunning = false;
+    clearInterval(timerInterval);
+    btn.textContent = '▶ Reanudar';
+    btn.className = 'timer-btn t-start';
+  }
+}
+function resetTimer(total) {
+  if (timerInterval) clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = total;
+  const d = document.getElementById('timerDisp');
+  if (d) d.textContent = formatTime(total);
+  const btn = document.getElementById('timerStartBtn');
+  if (btn) { btn.textContent = '▶ Iniciar'; btn.className = 'timer-btn t-start'; }
+}
+
+// ========== PROGRESO SEMANAL ==========
+const DIAS_SEMANA = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const DIA_TIPO = ['Entreno','Entreno','Descanso','Entreno','Entreno','Entreno','Descanso'];
+function renderProgreso() {
+  const el = document.getElementById('progSemana');
+  if (!el) return;
+  el.innerHTML = DIAS_SEMANA.map((d, i) => {
+    const key = `dia_${i}`;
+    const estado = progresoSemana[key];
+    const esDescanso = DIA_TIPO[i] === 'Descanso';
+    let cls = esDescanso ? 'rest' : (estado === 'done' ? 'done' : '');
+    let icon = esDescanso ? '😴' : (estado === 'done' ? '✅' : '⬜');
+    let lbl = esDescanso ? 'Descanso' : (estado === 'done' ? '¡Hecho!' : 'Pendiente');
+    return `<div class="prog-dia ${cls}" onclick="${esDescanso ? '' : `toggleDia(${i})`}" title="${d}">
+      <div class="prog-dia-name">${d}</div>
+      <div class="prog-dia-icon">${icon}</div>
+      <div class="prog-dia-lbl">${lbl}</div>
+    </div>`;
+  }).join('');
+}
+function toggleDia(i) {
+  const key = `dia_${i}`;
+  progresoSemana[key] = progresoSemana[key] === 'done' ? '' : 'done';
+  localStorage.setItem('nutrislim_progreso', JSON.stringify(progresoSemana));
+  renderProgreso();
+  if (progresoSemana[key] === 'done') showNotif('🎉 ¡Día marcado como completado!');
+}
+function resetProgreso() {
+  progresoSemana = {};
+  localStorage.setItem('nutrislim_progreso', JSON.stringify(progresoSemana));
+  renderProgreso();
+  showNotif('Progreso semanal reiniciado');
+}
+function marcarRutinaHecha() {
+  const hoy = new Date().getDay();
+  const idx = hoy === 0 ? 6 : hoy - 1;
+  const key = `dia_${idx}`;
+  progresoSemana[key] = 'done';
+  localStorage.setItem('nutrislim_progreso', JSON.stringify(progresoSemana));
+  renderProgreso();
+  closeEjModal();
+  showNotif('🎉 ¡Rutina completada! Día marcado.');
+}
+
+// ========== PRINT EJERCICIOS ==========
+function printRutina() {
+  const r = RUTINAS.find(x => x.id === currentEjId);
+  if (!r) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${r.nombre} — NutriSlim Pro</title>
+  <style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;padding:20px;color:#212529}
+  h1{color:#2d6a4f;font-size:24px}
+  .meta{color:#6c757d;font-size:13px;margin:6px 0 18px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+  .st{background:#f8f9fa;border-radius:8px;padding:10px;text-align:center;border:1px solid #dee2e6}
+  .st .v{font-size:18px;font-weight:bold;color:#2d6a4f;display:block}
+  .st .l{font-size:10px;color:#6c757d}
+  h2{color:#2d6a4f;font-size:16px;border-bottom:2px solid #d8f3dc;padding-bottom:5px;margin-top:22px}
+  .cal-box{background:#fff3cd;border-radius:8px;padding:12px;margin:10px 0;border-left:4px solid #f4a261}
+  .cal-box h3{font-size:13px;color:#856404;margin-bottom:6px}
+  .cal-box ul{font-size:12px;color:#6c6000;padding-left:16px}
+  .cal-box ul li{margin-bottom:3px}
+  .ej-block{border:1px solid #dee2e6;border-radius:8px;padding:12px;margin-bottom:12px;page-break-inside:avoid}
+  .ej-head{display:flex;justify-content:space-between;align-items:center}
+  .ej-nm{font-size:15px;font-weight:bold;color:#2d6a4f}
+  .ej-ser{font-size:12px;font-weight:600;color:#e76f51;background:#fff3cd;padding:3px 10px;border-radius:20px}
+  .ej-desc{font-size:13px;color:#495057;margin:6px 0 4px;line-height:1.5}
+  .ej-tip{font-size:11px;color:#2d6a4f;font-style:italic}
+  .enf-box{background:#e8f4fd;border-radius:8px;padding:12px;margin:10px 0;border-left:4px solid #457b9d}
+  .enf-box h3{font-size:13px;color:#457b9d;margin-bottom:6px}
+  .enf-box ul{font-size:12px;color:#2c5f7a;padding-left:16px}
+  .enf-box ul li{margin-bottom:3px}
+  .ft{margin-top:32px;text-align:center;font-size:11px;color:#adb5bd;border-top:1px solid #dee2e6;padding-top:10px}
+  @media print{.ej-block{page-break-inside:avoid}}
+  </style></head><body>
+  <h1>${r.emoji} ${r.nombre}</h1>
+  <div class="meta">${r.nivel.charAt(0).toUpperCase()+r.nivel.slice(1)} • ${r.objetivo === 'perdida' ? 'Pérdida de peso' : r.objetivo === 'fuerza' ? 'Fuerza' : 'Flexibilidad'} • ${r.musculo}</div>
+  <p style="font-size:14px;color:#495057">${r.desc}</p>
+  <div class="stats">
+    <div class="st"><span class="v" style="color:#e76f51">${r.calorias}</span><span class="l">kcal aprox.</span></div>
+    <div class="st"><span class="v">${r.duracion}'</span><span class="l">minutos</span></div>
+    <div class="st"><span class="v">${r.series}</span><span class="l">series</span></div>
+    <div class="st"><span class="v">${r.ejercicios.length}</span><span class="l">ejercicios</span></div>
+  </div>
+  <div class="cal-box"><h3>🔥 Calentamiento</h3><ul>${r.calentamiento.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+  <h2>Ejercicios Principales</h2>
+  ${r.ejercicios.map((ej,i)=>`
+    <div class="ej-block">
+      <div class="ej-head"><span class="ej-nm">${i+1}. ${ej.nombre}</span><span class="ej-ser">${ej.series}</span></div>
+      <div class="ej-desc">${ej.desc}</div>
+      <div class="ej-tip">💡 ${ej.tip}</div>
+    </div>`).join('')}
+  <div class="enf-box"><h3>❄️ Enfriamiento</h3><ul>${r.enfriamiento.map(e=>`<li>${e}</li>`).join('')}</ul></div>
+  <div class="ft">NutriSlim Pro — Rutinas de Calistenia para Vida Saludable</div>
+  <script>window.onload=()=>{window.print()}<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+function printEjercicios() {
+  const niv = {principiante:'🟢 Principiante',intermedio:'🟡 Intermedio',avanzado:'🔴 Avanzado'};
+  const obj = {perdida:'🔥 Pérdida de peso',fuerza:'💪 Fuerza',flexibilidad:'🧘 Flexibilidad'};
+  let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Rutinas Calistenia — NutriSlim Pro</title>
+  <style>body{font-family:Arial,sans-serif;max-width:900px;margin:0 auto;padding:20px}
+  h1{color:#2d6a4f;font-size:26px;text-align:center}
+  .sub{text-align:center;color:#6c757d;font-size:13px;margin-bottom:30px}
+  .rb{border:1px solid #dee2e6;border-radius:10px;padding:16px;margin-bottom:18px;page-break-inside:avoid}
+  .rn{font-size:17px;font-weight:bold;color:#2d6a4f}
+  .rm{font-size:12px;color:#6c757d;margin:4px 0 10px}
+  .mrs{display:flex;gap:16px;font-size:12px;flex-wrap:wrap}
+  .ej-i{background:#f0faf2;border-radius:6px;padding:8px 10px;margin:6px 0;border-left:3px solid #52b788;font-size:12px}
+  .ej-i b{color:#2d6a4f}
+  @media print{.rb{page-break-inside:avoid}}
+  </style></head><body>
+  <h1>💪 Rutinas de Calistenia</h1>
+  <div class="sub">NutriSlim Pro — ${RUTINAS.length} rutinas para todos los niveles</div>`;
+  RUTINAS.forEach(r => {
+    html += `<div class="rb">
+      <div class="rn">${r.emoji} ${r.nombre}</div>
+      <div class="rm">${niv[r.nivel]} &nbsp;|&nbsp; ${obj[r.objetivo]} &nbsp;|&nbsp; ⏱ ${r.duracion} min &nbsp;|&nbsp; ~${r.calorias} kcal &nbsp;|&nbsp; ${r.musculo}</div>
+      <p style="font-size:13px;color:#495057;margin-bottom:10px">${r.desc}</p>
+      ${r.ejercicios.map((ej,i)=>`<div class="ej-i"><b>${i+1}. ${ej.nombre}</b> — ${ej.series}<br>${ej.desc}</div>`).join('')}
+    </div>`;
+  });
+  html += `<script>window.onload=()=>{window.print()}<\/script></body></html>`;
+  const w = window.open('', '_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+// ========== REGISTRO DE PESO ==========
+let pesoRegistros = JSON.parse(localStorage.getItem('nutrislim_peso') || '[]');
+let pesoChartInstance = null;
+
+function registrarPeso() {
+  const fecha = document.getElementById('pesoFecha').value;
+  const kg = parseFloat(document.getElementById('pesoKg').value);
+  const meta = parseFloat(document.getElementById('pesoMeta').value);
+  const nota = document.getElementById('pesoNota').value.trim();
+  if (!fecha || isNaN(kg) || kg < 20 || kg > 400) { showNotif('⚠️ Ingresa fecha y peso válidos'); return; }
+  const existe = pesoRegistros.findIndex(r => r.fecha === fecha);
+  if (existe > -1) pesoRegistros.splice(existe, 1);
+  const metaFinal = isNaN(meta) || meta <= 0 ? (pesoRegistros[pesoRegistros.length-1]?.meta || null) : meta;
+  if (!isNaN(meta) && meta > 0) pesoRegistros.forEach(r => { r.meta = meta; });
+  pesoRegistros.push({ fecha, kg, meta: metaFinal, nota });
+  pesoRegistros.sort((a,b) => a.fecha.localeCompare(b.fecha));
+  localStorage.setItem('nutrislim_peso', JSON.stringify(pesoRegistros));
+  document.getElementById('pesoKg').value = '';
+  document.getElementById('pesoNota').value = '';
+  renderPeso();
+  showNotif('✅ Peso registrado correctamente');
+}
+
+function renderPeso() {
+  renderPesoStats();
+  renderPesoLog();
+  renderPesoChart();
+}
+
+function renderPesoStats() {
+  if (!pesoRegistros.length) {
+    ['pesoActual','pesoMetaDisp','pesoDiff'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent='—'; });
+    return;
+  }
+  const ultimo = pesoRegistros[pesoRegistros.length - 1];
+  const el1=document.getElementById('pesoActual'); if(el1) el1.textContent = ultimo.kg.toFixed(1) + ' kg';
+  const el2=document.getElementById('pesoMetaDisp'); if(el2) el2.textContent = ultimo.meta ? ultimo.meta.toFixed(1) + ' kg' : '—';
+  const el3=document.getElementById('pesoDiff');
+  if (el3 && ultimo.meta) {
+    const diff = +(ultimo.kg - ultimo.meta).toFixed(1);
+    el3.textContent = diff > 0 ? diff + ' kg por perder' : diff < 0 ? Math.abs(diff) + ' kg bajo meta ✅' : '¡En meta! ✅';
+  } else if (el3) el3.textContent = '—';
+}
+
+function renderPesoLog() {
+  const el = document.getElementById('pesoLog');
+  if (!el) return;
+  if (!pesoRegistros.length) { el.innerHTML = '<div class="empty-log"><p>Aún no hay registros. Añade tu primer peso arriba.</p></div>'; return; }
+  const rev = [...pesoRegistros].reverse();
+  el.innerHTML = rev.map((r, i) => {
+    const prev = rev[i + 1];
+    let diffHtml = '';
+    if (prev) {
+      const d = +(r.kg - prev.kg).toFixed(1);
+      const cls = d < 0 ? 'diff-pos' : d > 0 ? 'diff-neg' : 'diff-zer';
+      diffHtml = `<span class="peso-log-diff ${cls}">${d < 0 ? '▼' : d > 0 ? '▲' : '='} ${Math.abs(d)} kg</span>`;
+    }
+    const fechaFmt = new Date(r.fecha + 'T12:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'});
+    return `<div class="peso-log-item">
+      <div><div class="peso-log-date">${fechaFmt}${r.nota?' · <em>'+r.nota+'</em>':''}</div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        ${diffHtml}
+        <span class="peso-log-val">${r.kg.toFixed(1)} kg</span>
+        <button class="peso-log-del" onclick="eliminarPeso('${r.fecha}')" title="Eliminar">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPesoChart() {
+  const canvas = document.getElementById('pesoChart');
+  const emptyEl = document.getElementById('pesoEmpty');
+  if (!canvas) return;
+  if (pesoRegistros.length < 2) {
+    canvas.style.display = 'none';
+    if (emptyEl) emptyEl.style.display = 'block';
+    return;
+  }
+  canvas.style.display = 'block';
+  if (emptyEl) emptyEl.style.display = 'none';
+  if (pesoChartInstance) { pesoChartInstance.destroy(); pesoChartInstance = null; }
+  const labels = pesoRegistros.map(r => new Date(r.fecha+'T12:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'short'}));
+  const datos = pesoRegistros.map(r => r.kg);
+  const metaDatos = pesoRegistros.map(r => r.meta || null);
+  pesoChartInstance = new Chart(canvas.getContext('2d'), {
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Peso (kg)',data:datos,borderColor:'#2d6a4f',backgroundColor:'rgba(45,106,79,.1)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#2d6a4f',tension:0.3,fill:true},
+      {label:'Meta',data:metaDatos,borderColor:'#e76f51',borderDash:[6,4],borderWidth:2,pointRadius:0,tension:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{font:{family:'DM Sans',size:12},boxWidth:14}}},
+      scales:{y:{ticks:{font:{family:'DM Sans',size:11}},grid:{color:'rgba(0,0,0,.06)'}},x:{ticks:{font:{family:'DM Sans',size:10},maxRotation:45},grid:{display:false}}}}
+  });
+}
+
+function eliminarPeso(fecha) {
+  pesoRegistros = pesoRegistros.filter(r => r.fecha !== fecha);
+  localStorage.setItem('nutrislim_peso', JSON.stringify(pesoRegistros));
+  renderPeso(); showNotif('Registro eliminado');
+}
+
+function limpiarPeso() {
+  if (!confirm('¿Eliminar todo el historial de peso? Esta acción no se puede deshacer.')) return;
+  pesoRegistros = [];
+  localStorage.setItem('nutrislim_peso', JSON.stringify(pesoRegistros));
+  if (pesoChartInstance) { pesoChartInstance.destroy(); pesoChartInstance = null; }
+  renderPeso(); showNotif('Historial limpiado');
+}
+
+function exportPesoCSV() {
+  if (!pesoRegistros.length) { showNotif('No hay registros para exportar'); return; }
+  let csv = 'Fecha,Peso (kg),Meta (kg),Nota\n';
+  pesoRegistros.forEach(r => { csv += `${r.fecha},${r.kg},${r.meta||''},${r.nota||''}\n`; });
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'progreso-peso-nutrislim.csv';
+  a.click(); showNotif('📥 CSV exportado');
+}
+
+// ========== CALCULADORA IMC + TDEE + MACROS ==========
+function calcularTodo() {
+  const sexo = document.getElementById('cSexo').value;
+  const edad = parseInt(document.getElementById('cEdad').value);
+  const peso = parseFloat(document.getElementById('cPeso').value);
+  const talla = parseFloat(document.getElementById('cTalla').value);
+  const actividad = parseFloat(document.getElementById('cActividad').value);
+  const objetivo = document.getElementById('cObjetivo').value;
+  if (isNaN(edad)||isNaN(peso)||isNaN(talla)||edad<10||peso<20||talla<100) { showNotif('⚠️ Completa todos los campos'); return; }
+
+  const tallam = talla / 100;
+  const imc = +(peso / (tallam * tallam)).toFixed(1);
+  let cat='', catColor='';
+  if (imc<18.5){cat='Bajo peso ⚠️';catColor='#856404';}
+  else if(imc<25){cat='Peso normal ✅';catColor='#155724';}
+  else if(imc<30){cat='Sobrepeso';catColor='#856404';}
+  else if(imc<35){cat='Obesidad I';catColor='#842029';}
+  else{cat='Obesidad II+';catColor='#e63946';}
+
+  const pct = Math.min(100, Math.max(0, ((imc - 15) / 25) * 100)).toFixed(1);
+
+  // TMB Mifflin-St Jeor
+  let tmb = sexo==='m' ? 10*peso + 6.25*talla - 5*edad + 5 : 10*peso + 6.25*talla - 5*edad - 161;
+  tmb = Math.round(tmb);
+  const tdee = Math.round(tmb * actividad);
+
+  let calObj = tdee, objLbl = 'Mantenimiento';
+  if(objetivo==='deficit'){calObj=tdee-500;objLbl='Para perder peso';}
+  else if(objetivo==='ganar'){calObj=tdee+300;objLbl='Para ganar músculo';}
+
+  let pP=0.25,pC=0.45,pG=0.30;
+  if(objetivo==='deficit'){pP=0.35;pC=0.35;pG=0.30;}
+  else if(objetivo==='ganar'){pP=0.30;pC=0.45;pG=0.25;}
+  const protG=Math.round((calObj*pP)/4), carbsG=Math.round((calObj*pC)/4), grasaG=Math.round((calObj*pG)/9);
+
+  const piMin = +(18.5*tallam*tallam).toFixed(1), piMax = +(24.9*tallam*tallam).toFixed(1);
+  const diffPi = +(peso - piMax).toFixed(1);
+
+  let tiempoEst = '—';
+  if(objetivo==='deficit' && peso > piMax) {
+    const sem = Math.round((peso - piMax) / 0.5);
+    tiempoEst = sem < 4 ? `~${sem} semanas` : `~${Math.round(sem/4.3)} meses`;
+  } else if(objetivo==='mantener') tiempoEst = 'En mantenimiento';
+
+  const actDesc = {'1.2':'😴 Sedentario: trabajo de escritorio sin ejercicio.','1.375':'🚶 Ligero: caminar o ejercicio suave 1-3 días/semana.','1.55':'🏃 Moderado: ejercicio aeróbico o calistenia 3-5 días/semana.','1.725':'⚡ Activo: entrenamientos intensos 6-7 días/semana.','1.9':'🏋️ Muy activo: atleta o trabajo físico muy intenso.'}[String(actividad)];
+
+  const set = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+  set('rIMC', imc);
+  set('rCategoria', cat);
+  const catEl = document.getElementById('rCategoria'); if(catEl) catEl.style.color = catColor;
+  const mk = document.getElementById('imcMarker'); if(mk) mk.style.left = pct + '%';
+  set('rTMB', tmb.toLocaleString() + ' kcal');
+  set('rTDEE', tdee.toLocaleString() + ' kcal');
+  set('rObjetivoCal', calObj.toLocaleString() + ' kcal');
+  set('rObjetivoLbl', objLbl);
+  set('rTiempo', tiempoEst);
+  set('rActividadDesc', actDesc);
+  set('rProt', protG + 'g');
+  set('rProtKcal', (protG*4).toLocaleString() + ' kcal');
+  set('rCarbs', carbsG + 'g');
+  set('rCarbsKcal', (carbsG*4).toLocaleString() + ' kcal');
+  set('rGrasa', grasaG + 'g');
+  set('rGrasaKcal', (grasaG*9).toLocaleString() + ' kcal');
+  set('rPesoIdeal', piMin + ' – ' + piMax + ' kg');
+  set('rPesoIdealDesc', diffPi > 0 ? `Tu peso actual está ${diffPi} kg sobre el rango ideal para tu talla.` : `¡Estás dentro o por debajo del rango ideal!`);
+
+  const res = document.getElementById('calcResults'); if(res){res.classList.add('show'); setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'nearest'}),100);}
+  showNotif('🧮 Cálculo completado');
+}
+
+// ========== YOUTUBE LINKS en modal ejercicio ==========
+
+// ========== CHART.JS LOAD ==========
+function loadChartJS(cb) {
+  if (window.Chart) { cb(); return; }
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+  s.onload = cb; document.head.appendChild(s);
+}
+
+// ========== INIT ==========
+const todayStr = new Date().toISOString().split('T')[0];
+setTimeout(() => { const pf=document.getElementById('pesoFecha'); if(pf) pf.value=todayStr; }, 0);
+renderStats();
+filterRecipes();
+renderProgreso();
+renderEjercicios();
+loadChartJS(() => renderPeso());
+</script>
+</body>
+</html>
